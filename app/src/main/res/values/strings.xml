@@ -17,6 +17,7 @@
     <string name="tempo_de_leitura_da_noticia">%1$d min</string>
     <string name="ola_usuario">Olá, %1$s!</string>
     <string name="seja_bem_vindo_de_volta">Seja bem-vindo de volta</string>
-    <string name="kcal_da_receita">%1$s kcal</string>
     <string name="g_proteinas_g_carboidratos_da_receita">%1$sg proteínas, %2$sg carboidratos</string>
+    <string name="energia">Energia</string>
+    <string name="porcao_total">Porção total</string>
 </resources>

@@ -1,0 +1,76 @@
+package br.com.fabfdev.tabelanutricional.ui.component.healthyrecipedetails
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import br.com.fabfdev.tabelanutricional.R
+import br.com.fabfdev.tabelanutricional.ui.theme.LocalSizing
+import br.com.fabfdev.tabelanutricional.ui.theme.TabelaNutricionalTheme
+import br.com.fabfdev.tabelanutricional.ui.theme.Typography
+
+@Composable
+fun HealthyRecipeMainInfo(
+    modifier: Modifier = Modifier,
+    recipeName: String,
+    calories: Float,
+    totalPortionInGrams: Int,
+) {
+    val sizing = LocalSizing.current
+    Column(modifier = modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            text = recipeName,
+            style = Typography.headlineLarge,
+        )
+        Spacer(modifier = Modifier.height(sizing.lg))
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(sizing.sm),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = stringResource(R.string.energia),
+                    style = Typography.headlineSmall,
+                )
+                Text(
+                    text = stringResource(R.string.valor_kcal, calories),
+                )
+            }
+            Column(
+                verticalArrangement = Arrangement.spacedBy(sizing.sm),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = stringResource(R.string.porcao_total),
+                    style = Typography.headlineSmall,
+                )
+                Text(
+                    text = stringResource(R.string.valor_g, totalPortionInGrams)
+                )
+            }
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun HealthyRecipeMainInfoPreview() {
+    val sizing = LocalSizing.current
+    TabelaNutricionalTheme {
+        HealthyRecipeMainInfo(
+            modifier = Modifier.padding(vertical = sizing.md),
+            recipeName = "Salada variada",
+            calories = 225.15f,
+            totalPortionInGrams = 240
+        )
+    }
+}

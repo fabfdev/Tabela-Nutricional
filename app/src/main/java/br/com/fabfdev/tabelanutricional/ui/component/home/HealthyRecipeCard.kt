@@ -61,7 +61,7 @@ fun HealthyRecipeCard(modifier: Modifier = Modifier, healthyRecipe: HealthyRecip
                     style = Typography.headlineMedium,
                 )
                 Text(
-                    text = stringResource(R.string.kcal_da_receita, healthyRecipe.calories),
+                    text = stringResource(R.string.valor_kcal, healthyRecipe.calories),
                     style = Typography.bodyLarge
                 )
             }
