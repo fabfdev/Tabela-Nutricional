@@ -40,6 +40,7 @@ private const val NOTIFICATION_BADGE_OFFSET_Y_RATIO = 0.2f
 @Composable
 fun WelcomeHeader(
     modifier: Modifier = Modifier,
+    username: String,
     hasNewNotification: Boolean = true,
     onNotificationBellClick: () -> Unit
 ) {
@@ -63,13 +64,13 @@ fun WelcomeHeader(
         ) {
             Text(
                 modifier = Modifier.fillMaxWidth(),
-                text = "Olá, Marcos!",
+                text = stringResource(R.string.ola_usuario, username),
                 style = Typography.headlineMedium,
             )
             Spacer(Modifier.height(sizing.x2))
             Text(
                 modifier = Modifier.fillMaxWidth(),
-                text = "Seja bem-vindo de volta",
+                text = stringResource(R.string.seja_bem_vindo_de_volta),
                 style = Typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSecondary),
             )
         }
@@ -117,7 +118,7 @@ fun WelcomeHeader(
 private fun WelcomeHeaderWithNotificationPreview() {
     val sizing = LocalSizing.current
     TabelaNutricionalTheme {
-        WelcomeHeader(modifier = Modifier.padding(sizing.md)) { }
+        WelcomeHeader(modifier = Modifier.padding(sizing.md), username = "Felipe") { }
     }
 }
 
@@ -126,6 +127,10 @@ private fun WelcomeHeaderWithNotificationPreview() {
 private fun WelcomeHeaderWithoutNotificationPreview() {
     val sizing = LocalSizing.current
     TabelaNutricionalTheme {
-        WelcomeHeader(modifier = Modifier.padding(sizing.md), hasNewNotification = false) { }
+        WelcomeHeader(
+            modifier = Modifier.padding(sizing.md),
+            hasNewNotification = false,
+            username = "Fernanda"
+        ) { }
     }
 }
