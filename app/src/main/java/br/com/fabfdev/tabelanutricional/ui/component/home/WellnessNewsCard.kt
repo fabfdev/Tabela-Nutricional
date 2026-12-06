@@ -24,6 +24,7 @@ import br.com.fabfdev.tabelanutricional.R
 import br.com.fabfdev.tabelanutricional.ui.theme.LocalSizing
 import br.com.fabfdev.tabelanutricional.ui.theme.TabelaNutricionalTheme
 import br.com.fabfdev.tabelanutricional.ui.theme.Typography
+import java.util.UUID
 
 enum class WellnessNewsTag(
     val description: String
@@ -34,6 +35,7 @@ enum class WellnessNewsTag(
 }
 
 data class WellnessNews(
+    val id: UUID = UUID.randomUUID(),
     val title: String,
     @DrawableRes val imageRes: Int,
     val readTimeInMinutes: Int,
@@ -75,7 +77,7 @@ fun WellnessNewsCard(modifier: Modifier = Modifier, wellnessNews: WellnessNews) 
             text = wellnessNews.title,
             style = Typography.titleSmall,
             minLines = 3,
-            maxLines = 3,
+            maxLines = 4,
             overflow = TextOverflow.Ellipsis
         )
         Text(

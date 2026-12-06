@@ -1,6 +1,5 @@
 package br.com.fabfdev.tabelanutricional.ui.component.home
 
-import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,17 +20,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import br.com.fabfdev.tabelanutricional.R
+import br.com.fabfdev.tabelanutricional.ui.screen.home.HealthyRecipe
+import br.com.fabfdev.tabelanutricional.ui.screen.home.referenceRecipe
 import br.com.fabfdev.tabelanutricional.ui.theme.LocalSizing
 import br.com.fabfdev.tabelanutricional.ui.theme.TabelaNutricionalTheme
 import br.com.fabfdev.tabelanutricional.ui.theme.Typography
-
-data class HealthyRecipe(
-    val title: String,
-    val calories: Float,
-    val proteins: Float,
-    val carbohydrates: Float,
-    @DrawableRes val imageRes: Int,
-)
 
 @Composable
 fun HealthyRecipeCard(modifier: Modifier = Modifier, healthyRecipe: HealthyRecipe) {
@@ -39,7 +32,7 @@ fun HealthyRecipeCard(modifier: Modifier = Modifier, healthyRecipe: HealthyRecip
     Row(modifier = modifier.fillMaxWidth()) {
         Image(
             modifier = Modifier
-                .size(sizing.x2l)
+                .size(sizing.x3l)
                 .clip(shape = RoundedCornerShape(sizing.md)),
             painter = painterResource(id = healthyRecipe.imageRes),
             contentDescription = stringResource(R.string.imagem_item_tabela_nutricional)
@@ -55,7 +48,7 @@ fun HealthyRecipeCard(modifier: Modifier = Modifier, healthyRecipe: HealthyRecip
             ) {
                 Text(
                     modifier = Modifier.weight(1f),
-                    text = healthyRecipe.title,
+                    text = healthyRecipe.name,
                     overflow = TextOverflow.Ellipsis,
                     maxLines = 2,
                     style = Typography.headlineMedium,
@@ -91,13 +84,7 @@ private fun HealthyRecipeCardPreview() {
         ) {
             repeat(5) {
                 HealthyRecipeCard(
-                    healthyRecipe = HealthyRecipe(
-                        title = "Salada variada",
-                        imageRes = R.drawable.img_assorted_salad,
-                        calories = 228.15f,
-                        proteins = 13.13f,
-                        carbohydrates = 22.80f,
-                    )
+                    healthyRecipe = referenceRecipe
                 )
             }
         }

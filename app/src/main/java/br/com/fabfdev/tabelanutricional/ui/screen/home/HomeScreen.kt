@@ -1,0 +1,98 @@
+package br.com.fabfdev.tabelanutricional.ui.screen.home
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
+import br.com.fabfdev.tabelanutricional.R
+import br.com.fabfdev.tabelanutricional.ui.component.home.HealthyRecipeCard
+import br.com.fabfdev.tabelanutricional.ui.component.home.WelcomeHeader
+import br.com.fabfdev.tabelanutricional.ui.component.home.WellnessNews
+import br.com.fabfdev.tabelanutricional.ui.component.home.WellnessNewsCard
+import br.com.fabfdev.tabelanutricional.ui.theme.LocalSizing
+import br.com.fabfdev.tabelanutricional.ui.theme.TabelaNutricionalTheme
+import br.com.fabfdev.tabelanutricional.ui.theme.Typography
+
+@Composable
+fun HomeScreen(modifier: Modifier = Modifier) {
+    val sizing = LocalSizing.current
+
+    Column(
+        modifier = modifier.fillMaxSize()
+    ) {
+        Column(
+            modifier = Modifier.padding(sizing.md)
+        ) {
+            WelcomeHeader(username = "Felipe") { }
+            Spacer(modifier = Modifier.height(sizing.x2l))
+            Text(
+                text = stringResource(id = R.string.titulo_saude_em_foco),
+                style = Typography.headlineMedium
+            )
+            Spacer(modifier = Modifier.height(sizing.lg))
+            WellnessNewsList(newsList = mockWellnessNews, cardWidth = sizing.x5l)
+        }
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color(0xFFF2F2F2))
+                .padding(sizing.md)
+        ) {
+            Text(
+                text = stringResource(id = R.string.titulo_tabela_nutricional),
+                style = Typography.headlineMedium
+            )
+            Spacer(modifier = Modifier.height(sizing.lg))
+            HealthyRecipeList(healthyRecipes = mockHealthyRecipes)
+        }
+    }
+}
+
+@Composable
+private fun WellnessNewsList(
+    modifier: Modifier = Modifier,
+    newsList: List<WellnessNews>,
+    cardWidth: Dp
+) {
+    val sizing = LocalSizing.current
+    LazyRow(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(sizing.md)) {
+        items(items = newsList, key = { it.id }) {
+            WellnessNewsCard(
+                modifier = Modifier.width(cardWidth),
+                wellnessNews = it
+            )
+        }
+    }
+}
+
+@Composable
+private fun HealthyRecipeList(modifier: Modifier = Modifier, healthyRecipes: List<HealthyRecipe>) {
+    val sizing = LocalSizing.current
+    LazyColumn(modifier = modifier, verticalArrangement = Arrangement.spacedBy(sizing.md)) {
+        items(items = healthyRecipes, key = { it.id }) {
+            HealthyRecipeCard(healthyRecipe = it)
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun HomeScreenPreview() {
+    TabelaNutricionalTheme {
+        HomeScreen()
+    }
+}
