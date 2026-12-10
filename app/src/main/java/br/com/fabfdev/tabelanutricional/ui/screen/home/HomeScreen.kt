@@ -19,6 +19,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import br.com.fabfdev.tabelanutricional.R
+import br.com.fabfdev.tabelanutricional.data.model.HealthyRecipe
+import br.com.fabfdev.tabelanutricional.data.model.mock.mockHealthyRecipes
+import br.com.fabfdev.tabelanutricional.data.model.mock.mockWellnessNews
 import br.com.fabfdev.tabelanutricional.ui.component.home.HealthyRecipeCard
 import br.com.fabfdev.tabelanutricional.ui.component.home.WelcomeHeader
 import br.com.fabfdev.tabelanutricional.ui.component.home.WellnessNews

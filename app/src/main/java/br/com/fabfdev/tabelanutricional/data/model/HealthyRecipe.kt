@@ -1,4 +1,4 @@
-package br.com.fabfdev.tabelanutricional.ui.screen.home
+package br.com.fabfdev.tabelanutricional.data.model
 
 import androidx.annotation.DrawableRes
 import java.util.UUID

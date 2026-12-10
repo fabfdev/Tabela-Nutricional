@@ -1,6 +1,5 @@
 package br.com.fabfdev.tabelanutricional.ui.component.home
 
-import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -21,26 +20,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import br.com.fabfdev.tabelanutricional.R
+import br.com.fabfdev.tabelanutricional.data.model.WellnessNews
+import br.com.fabfdev.tabelanutricional.data.model.WellnessNewsTag
 import br.com.fabfdev.tabelanutricional.ui.theme.LocalSizing
 import br.com.fabfdev.tabelanutricional.ui.theme.TabelaNutricionalTheme
 import br.com.fabfdev.tabelanutricional.ui.theme.Typography
-import java.util.UUID
-
-enum class WellnessNewsTag(
-    val description: String
-) {
-    WELLNESS("Bem-estar"),
-    NUTRITION("Nutrição"),
-    FOOD_EDUCATION("Educação alimentar"),
-}
-
-data class WellnessNews(
-    val id: UUID = UUID.randomUUID(),
-    val title: String,
-    @DrawableRes val imageRes: Int,
-    val readTimeInMinutes: Int,
-    val tags: List<WellnessNewsTag>
-)
 
 @Composable
 fun WellnessNewsCard(modifier: Modifier = Modifier, wellnessNews: WellnessNews) {
