@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import br.com.fabfdev.tabelanutricional.R
 import br.com.fabfdev.tabelanutricional.ui.theme.LocalSizing
@@ -28,7 +29,9 @@ fun HealthyRecipeMainInfo(
     val sizing = LocalSizing.current
     Column(modifier = modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
+            modifier = Modifier.fillMaxWidth(),
             text = recipeName,
+            textAlign = TextAlign.Center,
             style = Typography.headlineLarge,
         )
         Spacer(modifier = Modifier.height(sizing.lg))

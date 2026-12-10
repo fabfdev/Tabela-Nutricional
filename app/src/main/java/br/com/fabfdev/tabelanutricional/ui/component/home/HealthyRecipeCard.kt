@@ -21,7 +21,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import br.com.fabfdev.tabelanutricional.R
 import br.com.fabfdev.tabelanutricional.data.model.HealthyRecipe
-import br.com.fabfdev.tabelanutricional.data.model.mock.referenceRecipe
+import br.com.fabfdev.tabelanutricional.data.model.mock.mockHealthyRecipes
 import br.com.fabfdev.tabelanutricional.ui.theme.LocalSizing
 import br.com.fabfdev.tabelanutricional.ui.theme.TabelaNutricionalTheme
 import br.com.fabfdev.tabelanutricional.ui.theme.Typography
@@ -84,7 +84,7 @@ private fun HealthyRecipeCardPreview() {
         ) {
             repeat(5) {
                 HealthyRecipeCard(
-                    healthyRecipe = referenceRecipe
+                    healthyRecipe = mockHealthyRecipes.first()
                 )
             }
         }

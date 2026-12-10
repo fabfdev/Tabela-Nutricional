@@ -43,7 +43,7 @@ fun HealthyRecipeNutrientInfo(
             modifier = Modifier.weight(1f).padding(start = if (isSubNutrient) sizing.md else sizing.x0),
         )
         Text(
-            text = stringResource(R.string.valor_nutrient, value, unit.symbol),
+            text = stringResource(R.string.valor_nutriente, value, unit.symbol),
             style = Typography.bodyMedium
         )
     }
