@@ -12,15 +12,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import br.com.fabfdev.tabelanutricional.R
+import br.com.fabfdev.tabelanutricional.data.model.NutrientUnit
 import br.com.fabfdev.tabelanutricional.ui.theme.LocalSizing
 import br.com.fabfdev.tabelanutricional.ui.theme.TabelaNutricionalTheme
 import br.com.fabfdev.tabelanutricional.ui.theme.Typography
-
-enum class NutrientUnit(val symbol: String) {
-    GRAM("g"),
-    MILLIGRAM("mg"),
-    KCAL("kcal")
-}
 
 @Composable
 fun HealthyRecipeNutrientInfo(

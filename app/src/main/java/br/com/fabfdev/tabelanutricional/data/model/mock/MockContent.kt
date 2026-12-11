@@ -3,9 +3,9 @@ package br.com.fabfdev.tabelanutricional.data.model.mock
 import br.com.fabfdev.tabelanutricional.R
 import br.com.fabfdev.tabelanutricional.data.model.HealthyRecipe
 import br.com.fabfdev.tabelanutricional.data.model.HealthyRecipeNutrient
+import br.com.fabfdev.tabelanutricional.data.model.NutrientUnit
 import br.com.fabfdev.tabelanutricional.data.model.WellnessNews
 import br.com.fabfdev.tabelanutricional.data.model.WellnessNewsTag
-import br.com.fabfdev.tabelanutricional.ui.component.healthyrecipemoredetails.NutrientUnit
 
 val mockWellnessNews = listOf(
     WellnessNews(
