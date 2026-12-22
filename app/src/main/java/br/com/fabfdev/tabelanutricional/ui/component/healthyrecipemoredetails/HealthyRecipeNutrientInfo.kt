@@ -12,7 +12,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import br.com.fabfdev.tabelanutricional.R
-import br.com.fabfdev.tabelanutricional.data.model.NutrientUnit
+import br.com.fabfdev.tabelanutricional.data.model.HealthyRecipeNutrient
+import br.com.fabfdev.tabelanutricional.data.model.mock.mockHealthyRecipes
 import br.com.fabfdev.tabelanutricional.ui.theme.LocalSizing
 import br.com.fabfdev.tabelanutricional.ui.theme.TabelaNutricionalTheme
 import br.com.fabfdev.tabelanutricional.ui.theme.Typography
@@ -20,9 +21,7 @@ import br.com.fabfdev.tabelanutricional.ui.theme.Typography
 @Composable
 fun HealthyRecipeNutrientInfo(
     modifier: Modifier = Modifier,
-    name: String,
-    value: Float,
-    unit: NutrientUnit,
+    nutrient: HealthyRecipeNutrient,
     isSubNutrient: Boolean = false,
 ) {
     val sizing = LocalSizing.current
@@ -33,12 +32,14 @@ fun HealthyRecipeNutrientInfo(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = name,
+            text = stringResource(id = nutrient.nameRes),
             style = if (isSubNutrient) Typography.bodyMedium else Typography.headlineSmall,
-            modifier = Modifier.weight(1f).padding(start = if (isSubNutrient) sizing.md else sizing.x0),
+            modifier = Modifier
+                .weight(1f)
+                .padding(start = if (isSubNutrient) sizing.md else sizing.x0),
         )
         Text(
-            text = stringResource(R.string.valor_nutriente, value, unit.symbol),
+            text = stringResource(R.string.valor_nutriente, nutrient.value, nutrient.unit.symbol),
             style = Typography.bodyMedium
         )
     }
@@ -52,17 +53,8 @@ private fun HealthyRecipeNutrientInfoPreview() {
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            HealthyRecipeNutrientInfo(
-                name = "Energia",
-                value = 221.5f,
-                unit = NutrientUnit.KCAL,
-            )
-            HealthyRecipeNutrientInfo(
-                name = "Fibra alimentar",
-                value = 5.43f,
-                unit = NutrientUnit.GRAM,
-                isSubNutrient = true
-            )
+            HealthyRecipeNutrientInfo(nutrient = mockHealthyRecipes.first().calories)
+            HealthyRecipeNutrientInfo(nutrient = mockHealthyRecipes.first().fiber)
         }
     }
 }
