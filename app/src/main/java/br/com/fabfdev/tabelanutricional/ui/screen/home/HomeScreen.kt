@@ -31,7 +31,10 @@ import br.com.fabfdev.tabelanutricional.ui.theme.TabelaNutricionalTheme
 import br.com.fabfdev.tabelanutricional.ui.theme.Typography
 
 @Composable
-fun HomeScreen(modifier: Modifier = Modifier) {
+fun HomeScreen(
+    modifier: Modifier = Modifier,
+    onNavigateToDetails: (String) -> Unit,
+) {
     val sizing = LocalSizing.current
 
     Column(
@@ -60,7 +63,10 @@ fun HomeScreen(modifier: Modifier = Modifier) {
                 style = Typography.headlineMedium
             )
             Spacer(modifier = Modifier.height(sizing.lg))
-            HealthyRecipeList(healthyRecipes = mockHealthyRecipes)
+            HealthyRecipeList(
+                healthyRecipes = mockHealthyRecipes,
+                onNavigateToDetails = onNavigateToDetails,
+            )
         }
     }
 }
@@ -83,11 +89,20 @@ private fun WellnessNewsList(
 }
 
 @Composable
-private fun HealthyRecipeList(modifier: Modifier = Modifier, healthyRecipes: List<HealthyRecipe>) {
+private fun HealthyRecipeList(
+    modifier: Modifier = Modifier,
+    healthyRecipes: List<HealthyRecipe>,
+    onNavigateToDetails: (String) -> Unit,
+) {
     val sizing = LocalSizing.current
     LazyColumn(modifier = modifier, verticalArrangement = Arrangement.spacedBy(sizing.md)) {
         items(items = healthyRecipes, key = { it.id }) {
-            HealthyRecipeCard(healthyRecipe = it)
+            HealthyRecipeCard(
+                healthyRecipe = it,
+                onClick = { id ->
+                    onNavigateToDetails(id)
+                }
+            )
         }
     }
 }
@@ -96,6 +111,8 @@ private fun HealthyRecipeList(modifier: Modifier = Modifier, healthyRecipes: Lis
 @Composable
 private fun HomeScreenPreview() {
     TabelaNutricionalTheme {
-        HomeScreen()
+        HomeScreen(
+            onNavigateToDetails = {}
+        )
     }
 }

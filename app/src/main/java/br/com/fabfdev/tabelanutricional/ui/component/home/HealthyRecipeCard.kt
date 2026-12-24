@@ -1,6 +1,7 @@
 package br.com.fabfdev.tabelanutricional.ui.component.home
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,9 +28,19 @@ import br.com.fabfdev.tabelanutricional.ui.theme.TabelaNutricionalTheme
 import br.com.fabfdev.tabelanutricional.ui.theme.Typography
 
 @Composable
-fun HealthyRecipeCard(modifier: Modifier = Modifier, healthyRecipe: HealthyRecipe) {
+fun HealthyRecipeCard(
+    modifier: Modifier = Modifier,
+    healthyRecipe: HealthyRecipe,
+    onClick: (String) -> Unit
+) {
     val sizing = LocalSizing.current
-    Row(modifier = modifier.fillMaxWidth()) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable {
+                onClick(healthyRecipe.id.toString())
+            }
+    ) {
         Image(
             modifier = Modifier
                 .size(sizing.x3l)
@@ -54,7 +65,7 @@ fun HealthyRecipeCard(modifier: Modifier = Modifier, healthyRecipe: HealthyRecip
                     style = Typography.headlineMedium,
                 )
                 Text(
-                    text = stringResource(R.string.valor_kcal, healthyRecipe.calories),
+                    text = stringResource(R.string.valor_kcal, healthyRecipe.calories.value),
                     style = Typography.bodyLarge
                 )
             }
@@ -62,8 +73,8 @@ fun HealthyRecipeCard(modifier: Modifier = Modifier, healthyRecipe: HealthyRecip
                 modifier = Modifier.fillMaxWidth(),
                 text = stringResource(
                     R.string.g_proteinas_g_carboidratos_da_receita,
-                    healthyRecipe.proteins,
-                    healthyRecipe.carbohydrates
+                    healthyRecipe.proteins.value,
+                    healthyRecipe.carbohydrates.value
                 ),
                 overflow = TextOverflow.Ellipsis,
                 maxLines = 2,
@@ -84,7 +95,8 @@ private fun HealthyRecipeCardPreview() {
         ) {
             repeat(5) {
                 HealthyRecipeCard(
-                    healthyRecipe = mockHealthyRecipes.first()
+                    healthyRecipe = mockHealthyRecipes.first(),
+                    onClick = {}
                 )
             }
         }
