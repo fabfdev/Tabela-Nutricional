@@ -64,7 +64,9 @@ private const val HEALTHY_RECIPE_IMAGE_ROTATION = 360f
 @Composable
 fun HealthyRecipeDetailsScreen(
     modifier: Modifier = Modifier,
-    healthyRecipe: HealthyRecipe
+    healthyRecipe: HealthyRecipe,
+    onNavigateBack: () -> Unit,
+    onFavoriteClick: (Boolean) -> Unit,
 ) {
     val sizing = LocalSizing.current
     var isImageVisible by remember { mutableStateOf(false) }
@@ -118,7 +120,7 @@ fun HealthyRecipeDetailsScreen(
                         shape = CircleShape,
                         spotColor = Primary
                     ),
-                    onClick = {}
+                    onClick = onNavigateBack
                 )
                 LoveButton(
                     modifier = Modifier.shadow(
@@ -126,7 +128,9 @@ fun HealthyRecipeDetailsScreen(
                         shape = CircleShape,
                         spotColor = Primary
                     ),
-                    onClick = {}
+                    onClick = { isSelected ->
+                        onFavoriteClick(isSelected)
+                    }
                 )
             }
 
@@ -239,7 +243,9 @@ fun HealthyRecipeNutrientBarList(modifier: Modifier = Modifier, healthyRecipe: H
 private fun HealthyRecipeDetailsScreenPreview() {
     TabelaNutricionalTheme {
         HealthyRecipeDetailsScreen(
-            healthyRecipe = mockHealthyRecipes.first()
+            healthyRecipe = mockHealthyRecipes.first(),
+            onNavigateBack = {},
+            onFavoriteClick = {}
         )
     }
 }
