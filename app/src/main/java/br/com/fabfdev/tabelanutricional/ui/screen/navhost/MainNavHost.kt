@@ -1,7 +1,9 @@
 package br.com.fabfdev.tabelanutricional.ui.screen.navhost
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -9,10 +11,14 @@ import br.com.fabfdev.tabelanutricional.core.navigation.UiRoute
 import br.com.fabfdev.tabelanutricional.data.model.mock.mockHealthyRecipes
 import br.com.fabfdev.tabelanutricional.ui.screen.details.HealthyRecipeDetailsScreen
 import br.com.fabfdev.tabelanutricional.ui.screen.home.HomeScreen
+import br.com.fabfdev.tabelanutricional.ui.screen.home.HomeViewModel
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun MainNavHost(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
+    val homeViewModel = koinViewModel<HomeViewModel>()
+    val homeUiState by homeViewModel.uiState.collectAsStateWithLifecycle()
 
     NavHost(
         modifier = modifier,
@@ -21,6 +27,8 @@ fun MainNavHost(modifier: Modifier = Modifier) {
     ) {
         composable<UiRoute.Home> {
             HomeScreen(
+                uiState = homeUiState,
+                onEvent = homeViewModel::onEvent,
                 onNavigateToDetails = { id ->
                     navController.navigate(UiRoute.HealthyRecipeDetails(healthyRecipeId = id))
                 }
