@@ -1,4 +1,4 @@
-package br.com.fabfdev.tabelanutricional.ui.screen.home
+package br.com.fabfdev.tabelanutricional.feature.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

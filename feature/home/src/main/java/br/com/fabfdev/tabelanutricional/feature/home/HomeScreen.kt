@@ -1,4 +1,4 @@
-package br.com.fabfdev.tabelanutricional.ui.screen.home
+package br.com.fabfdev.tabelanutricional.feature.home
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -30,9 +30,9 @@ import br.com.fabfdev.tabelanutricional.core.ui.R
 import br.com.fabfdev.tabelanutricional.core.ui.theme.LocalSizing
 import br.com.fabfdev.tabelanutricional.core.ui.theme.TabelaNutricionalTheme
 import br.com.fabfdev.tabelanutricional.core.ui.theme.Typography
-import br.com.fabfdev.tabelanutricional.ui.component.home.HealthyRecipeCard
-import br.com.fabfdev.tabelanutricional.ui.component.home.WelcomeHeader
-import br.com.fabfdev.tabelanutricional.ui.component.home.WellnessNewsCard
+import br.com.fabfdev.tabelanutricional.feature.home.component.HealthyRecipeCard
+import br.com.fabfdev.tabelanutricional.feature.home.component.WelcomeHeader
+import br.com.fabfdev.tabelanutricional.feature.home.component.WellnessNewsCard
 
 @Composable
 fun HomeScreen(

@@ -1,4 +1,4 @@
-package br.com.fabfdev.tabelanutricional.ui.component.home
+package br.com.fabfdev.tabelanutricional.feature.home.component
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -103,7 +103,7 @@ fun WelcomeHeader(
                             )
                         }
                     },
-                painter = painterResource(id = br.com.fabfdev.tabelanutricional.core.ui.R.drawable.ic_bell),
+                painter = painterResource(id = R.drawable.ic_bell),
                 contentDescription = stringResource(id = R.string.botao_notificacoes)
             )
         }

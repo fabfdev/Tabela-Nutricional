@@ -1,4 +1,4 @@
-package br.com.fabfdev.tabelanutricional.ui.component.home
+package br.com.fabfdev.tabelanutricional.feature.home.component
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border

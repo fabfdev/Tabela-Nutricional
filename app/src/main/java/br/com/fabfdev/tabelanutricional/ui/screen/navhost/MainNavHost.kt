@@ -10,10 +10,10 @@ import androidx.navigation.compose.rememberNavController
 import br.com.fabfdev.tabelanutricional.core.data.datasource.mock.mockHealthyRecipes
 import br.com.fabfdev.tabelanutricional.core.navigation.UiArgument
 import br.com.fabfdev.tabelanutricional.core.navigation.UiRoute
+import br.com.fabfdev.tabelanutricional.feature.home.HomeScreen
+import br.com.fabfdev.tabelanutricional.feature.home.HomeViewModel
 import br.com.fabfdev.tabelanutricional.ui.screen.details.HealthyRecipeDetailsScreen
 import br.com.fabfdev.tabelanutricional.ui.screen.details.HealthyRecipeDetailsViewModel
-import br.com.fabfdev.tabelanutricional.ui.screen.home.HomeScreen
-import br.com.fabfdev.tabelanutricional.ui.screen.home.HomeViewModel
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
