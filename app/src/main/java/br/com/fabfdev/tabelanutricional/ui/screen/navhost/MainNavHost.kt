@@ -7,6 +7,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import br.com.fabfdev.tabelanutricional.core.navigation.UiArgument
 import br.com.fabfdev.tabelanutricional.core.navigation.UiRoute
 import br.com.fabfdev.tabelanutricional.data.model.mock.mockHealthyRecipes
 import br.com.fabfdev.tabelanutricional.ui.screen.details.HealthyRecipeDetailsScreen
@@ -36,7 +37,8 @@ fun MainNavHost(modifier: Modifier = Modifier) {
         }
 
         composable<UiRoute.HealthyRecipeDetails> { navBackStackEntry ->
-            val healthyRecipeId = navBackStackEntry.arguments?.getString("healthyRecipeId")
+            val healthyRecipeId =
+                navBackStackEntry.arguments?.getString(UiArgument.HEALTHY_RECIPE_ID.key)
             healthyRecipeId?.let { id ->
                 val healthyRecipe = mockHealthyRecipes.find { it.id.toString() == id }
 

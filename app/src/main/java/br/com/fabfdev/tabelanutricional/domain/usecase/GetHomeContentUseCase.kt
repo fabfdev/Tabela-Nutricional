@@ -6,11 +6,11 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 
 class GetHomeContentUseCase(
-    private val homeContentRepository: HomeContentRepository,
+    private val repository: HomeContentRepository,
 ) {
 
     operator fun invoke(): Flow<HomeContent> = flow {
-        emit(homeContentRepository.getHomeContent())
+        emit(repository.getHomeContent())
     }
 
 }

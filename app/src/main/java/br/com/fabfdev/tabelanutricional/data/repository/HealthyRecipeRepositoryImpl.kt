@@ -8,8 +8,18 @@ import kotlinx.coroutines.withContext
 
 class HealthyRecipeRepositoryImpl(
     private val healthyRecipeLocalDataSource: HealthyRecipeLocalDataSource,
-): HealthyRecipeRepository {
-    override suspend fun getHealthyRecipeById(id: String): HealthyRecipe? = withContext(Dispatchers.IO) {
-        return@withContext healthyRecipeLocalDataSource.getHealthyRecipeById(id)
+) : HealthyRecipeRepository {
+    override suspend fun getHealthyRecipeById(id: String): HealthyRecipe? =
+        withContext(Dispatchers.IO) {
+            return@withContext healthyRecipeLocalDataSource.getHealthyRecipeById(id)
+        }
+
+    override suspend fun checkIsFavorite(id: String): Boolean = withContext(Dispatchers.IO) {
+        return@withContext healthyRecipeLocalDataSource.checkIsFavorite(id)
     }
+
+    override suspend fun updateIfFavorite(id: String, isFavorite: Boolean) =
+        withContext(Dispatchers.IO) {
+            healthyRecipeLocalDataSource.updateIfFavorite(id, isFavorite)
+        }
 }
