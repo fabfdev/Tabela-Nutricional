@@ -1,12 +1,11 @@
-package br.com.fabfdev.tabelanutricional.data.model
+package br.com.fabfdev.tabelanutricional.core.model
 
-import androidx.annotation.DrawableRes
 import java.util.UUID
 
 data class HealthyRecipe(
     val id: UUID = UUID.randomUUID(),
     val name: String,
-    @DrawableRes val imageRes: Int,
+    val imageKey: String,
     val calories: HealthyRecipeNutrient,
     val proteins: HealthyRecipeNutrient,
     val carbohydrates: HealthyRecipeNutrient,

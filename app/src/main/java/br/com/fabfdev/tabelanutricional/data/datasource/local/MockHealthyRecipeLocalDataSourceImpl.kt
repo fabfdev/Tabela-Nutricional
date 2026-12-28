@@ -1,7 +1,7 @@
 package br.com.fabfdev.tabelanutricional.data.datasource.local
 
-import br.com.fabfdev.tabelanutricional.data.model.HealthyRecipe
-import br.com.fabfdev.tabelanutricional.data.model.mock.mockHealthyRecipes
+import br.com.fabfdev.tabelanutricional.core.data.datasource.mock.mockHealthyRecipes
+import br.com.fabfdev.tabelanutricional.core.model.HealthyRecipe
 import java.util.UUID
 
 class MockHealthyRecipeLocalDataSourceImpl : HealthyRecipeLocalDataSource {

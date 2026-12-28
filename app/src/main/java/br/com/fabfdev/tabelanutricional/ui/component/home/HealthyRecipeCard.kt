@@ -20,10 +20,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import br.com.fabfdev.tabelanutricional.R
+import br.com.fabfdev.tabelanutricional.core.data.datasource.mock.mockHealthyRecipes
+import br.com.fabfdev.tabelanutricional.core.ui.R
+import br.com.fabfdev.tabelanutricional.core.model.HealthyRecipe
 import br.com.fabfdev.tabelanutricional.core.ui.theme.*
-import br.com.fabfdev.tabelanutricional.data.model.HealthyRecipe
-import br.com.fabfdev.tabelanutricional.data.model.mock.mockHealthyRecipes
+import br.com.fabfdev.tabelanutricional.core.ui.util.toContentDrawableRes
 
 @Composable
 fun HealthyRecipeCard(
@@ -43,7 +44,7 @@ fun HealthyRecipeCard(
             modifier = Modifier
                 .size(sizing.x3l)
                 .clip(shape = RoundedCornerShape(sizing.md)),
-            painter = painterResource(id = healthyRecipe.imageRes),
+            painter = painterResource(id = healthyRecipe.imageKey.toContentDrawableRes()),
             contentDescription = stringResource(R.string.imagem_item_tabela_nutricional)
         )
         Spacer(modifier = Modifier.width(sizing.md))

@@ -1,6 +1,6 @@
 package br.com.fabfdev.tabelanutricional.domain.repository
 
-import br.com.fabfdev.tabelanutricional.data.model.HealthyRecipe
+import br.com.fabfdev.tabelanutricional.core.model.HealthyRecipe
 
 interface HealthyRecipeRepository {
     suspend fun getHealthyRecipeById(id: String): HealthyRecipe?

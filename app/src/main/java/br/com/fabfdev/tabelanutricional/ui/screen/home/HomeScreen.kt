@@ -24,12 +24,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
-import br.com.fabfdev.tabelanutricional.R
+import br.com.fabfdev.tabelanutricional.core.model.HealthyRecipe
+import br.com.fabfdev.tabelanutricional.core.model.WellnessNews
+import br.com.fabfdev.tabelanutricional.core.ui.R
 import br.com.fabfdev.tabelanutricional.core.ui.theme.LocalSizing
 import br.com.fabfdev.tabelanutricional.core.ui.theme.TabelaNutricionalTheme
 import br.com.fabfdev.tabelanutricional.core.ui.theme.Typography
-import br.com.fabfdev.tabelanutricional.data.model.HealthyRecipe
-import br.com.fabfdev.tabelanutricional.data.model.WellnessNews
 import br.com.fabfdev.tabelanutricional.ui.component.home.HealthyRecipeCard
 import br.com.fabfdev.tabelanutricional.ui.component.home.WelcomeHeader
 import br.com.fabfdev.tabelanutricional.ui.component.home.WellnessNewsCard

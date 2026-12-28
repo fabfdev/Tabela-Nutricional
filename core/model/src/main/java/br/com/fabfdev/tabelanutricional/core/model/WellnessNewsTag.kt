@@ -1,4 +1,4 @@
-package br.com.fabfdev.tabelanutricional.data.model
+package br.com.fabfdev.tabelanutricional.core.model
 
 enum class WellnessNewsTag(
     val description: String

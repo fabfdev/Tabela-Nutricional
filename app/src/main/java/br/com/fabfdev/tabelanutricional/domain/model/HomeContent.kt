@@ -1,7 +1,7 @@
 package br.com.fabfdev.tabelanutricional.domain.model
 
-import br.com.fabfdev.tabelanutricional.data.model.HealthyRecipe
-import br.com.fabfdev.tabelanutricional.data.model.WellnessNews
+import br.com.fabfdev.tabelanutricional.core.model.HealthyRecipe
+import br.com.fabfdev.tabelanutricional.core.model.WellnessNews
 
 data class HomeContent(
     val wellnessNewsList: List<WellnessNews>,

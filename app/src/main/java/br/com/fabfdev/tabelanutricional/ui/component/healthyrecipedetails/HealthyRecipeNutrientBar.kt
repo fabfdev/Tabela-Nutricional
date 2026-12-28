@@ -17,7 +17,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
-import br.com.fabfdev.tabelanutricional.R
+import br.com.fabfdev.tabelanutricional.core.ui.R
 import br.com.fabfdev.tabelanutricional.core.ui.theme.*
 import kotlin.math.roundToInt
 

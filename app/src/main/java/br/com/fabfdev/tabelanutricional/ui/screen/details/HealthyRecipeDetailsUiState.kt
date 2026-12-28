@@ -1,6 +1,6 @@
 package br.com.fabfdev.tabelanutricional.ui.screen.details
 
-import br.com.fabfdev.tabelanutricional.data.model.HealthyRecipe
+import br.com.fabfdev.tabelanutricional.core.model.HealthyRecipe
 
 data class HealthyRecipeDetailsUiState(
     val isLoading: Boolean = false,

@@ -19,10 +19,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
-import br.com.fabfdev.tabelanutricional.R
+import br.com.fabfdev.tabelanutricional.core.ui.R
+import br.com.fabfdev.tabelanutricional.core.model.WellnessNews
+import br.com.fabfdev.tabelanutricional.core.model.WellnessNewsTag
 import br.com.fabfdev.tabelanutricional.core.ui.theme.*
-import br.com.fabfdev.tabelanutricional.data.model.WellnessNews
-import br.com.fabfdev.tabelanutricional.data.model.WellnessNewsTag
+import br.com.fabfdev.tabelanutricional.core.ui.util.toContentDrawableRes
 
 @Composable
 fun WellnessNewsCard(modifier: Modifier = Modifier, wellnessNews: WellnessNews) {
@@ -31,7 +32,7 @@ fun WellnessNewsCard(modifier: Modifier = Modifier, wellnessNews: WellnessNews) 
         Image(
             modifier = Modifier.fillMaxWidth(),
             contentScale = ContentScale.Crop,
-            painter = painterResource(id = wellnessNews.imageRes),
+            painter = painterResource(id = wellnessNews.imageKey.toContentDrawableRes()),
             contentDescription = stringResource(id = R.string.imagem_noticia_saude_em_foco)
         )
         LazyRow(
@@ -84,7 +85,7 @@ private fun WellnessNewsCardListPreview() {
                 WellnessNewsCard(
                     modifier = Modifier.width(LocalSizing.current.x4l),
                     wellnessNews = WellnessNews(
-                        imageRes = R.drawable.img_nutritional_news_1,
+                        imageKey = "img_nutritional_news_2",
                         tags = listOf(
                             WellnessNewsTag.WELLNESS,
                             WellnessNewsTag.NUTRITION
@@ -107,7 +108,7 @@ private fun WellnessNewsCardPreview() {
                 .padding(LocalSizing.current.md)
                 .width(LocalSizing.current.x4l),
             wellnessNews = WellnessNews(
-                imageRes = R.drawable.img_nutritional_news_1,
+                imageKey = "img_nutritional_news_2",
                 tags = listOf(
                     WellnessNewsTag.WELLNESS,
                     WellnessNewsTag.NUTRITION

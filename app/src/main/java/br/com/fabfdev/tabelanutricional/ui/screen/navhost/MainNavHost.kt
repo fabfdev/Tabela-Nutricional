@@ -7,9 +7,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import br.com.fabfdev.tabelanutricional.core.data.datasource.mock.mockHealthyRecipes
 import br.com.fabfdev.tabelanutricional.core.navigation.UiArgument
 import br.com.fabfdev.tabelanutricional.core.navigation.UiRoute
-import br.com.fabfdev.tabelanutricional.data.model.mock.mockHealthyRecipes
 import br.com.fabfdev.tabelanutricional.ui.screen.details.HealthyRecipeDetailsScreen
 import br.com.fabfdev.tabelanutricional.ui.screen.details.HealthyRecipeDetailsViewModel
 import br.com.fabfdev.tabelanutricional.ui.screen.home.HomeScreen
