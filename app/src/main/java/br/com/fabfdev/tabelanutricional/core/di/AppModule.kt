@@ -1,9 +1,9 @@
 package br.com.fabfdev.tabelanutricional.core.di
 
-import br.com.fabfdev.tabelanutricional.data.datasource.local.HealthyRecipeLocalDataSource
-import br.com.fabfdev.tabelanutricional.data.datasource.local.MockHealthyRecipeLocalDataSourceImpl
-import br.com.fabfdev.tabelanutricional.data.datasource.local.MockWellnessNewsLocalDataSourceImpl
-import br.com.fabfdev.tabelanutricional.data.datasource.local.WellnessNewsLocalDataSource
+import br.com.fabfdev.tabelanutricional.core.data.datasource.HealthyRecipeLocalDataSource
+import br.com.fabfdev.tabelanutricional.core.data.datasource.mock.MockHealthyRecipeLocalDataSourceImpl
+import br.com.fabfdev.tabelanutricional.core.data.datasource.mock.MockWellnessNewsLocalDataSourceImpl
+import br.com.fabfdev.tabelanutricional.core.data.datasource.WellnessNewsLocalDataSource
 import br.com.fabfdev.tabelanutricional.data.repository.HealthyRecipeRepositoryImpl
 import br.com.fabfdev.tabelanutricional.data.repository.HomeContentRepositoryImpl
 import br.com.fabfdev.tabelanutricional.domain.repository.HealthyRecipeRepository

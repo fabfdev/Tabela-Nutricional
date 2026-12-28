@@ -1,6 +1,6 @@
-package br.com.fabfdev.tabelanutricional.data.datasource.local
+package br.com.fabfdev.tabelanutricional.core.data.datasource.mock
 
-import br.com.fabfdev.tabelanutricional.core.data.datasource.mock.mockWellnessNews
+import br.com.fabfdev.tabelanutricional.core.data.datasource.WellnessNewsLocalDataSource
 import br.com.fabfdev.tabelanutricional.core.model.WellnessNews
 
 class MockWellnessNewsLocalDataSourceImpl : WellnessNewsLocalDataSource {

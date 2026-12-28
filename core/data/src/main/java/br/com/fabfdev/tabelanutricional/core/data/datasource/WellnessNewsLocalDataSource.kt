@@ -1,4 +1,4 @@
-package br.com.fabfdev.tabelanutricional.data.datasource.local
+package br.com.fabfdev.tabelanutricional.core.data.datasource
 
 import br.com.fabfdev.tabelanutricional.core.model.WellnessNews
 
