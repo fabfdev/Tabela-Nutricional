@@ -24,24 +24,4 @@ object AppModule {
         viewModelOf(::HomeViewModel)
         viewModelOf(::HealthyRecipeDetailsViewModel)
     }
-    val domainModule = module {
-        factory { GetHomeContentUseCase(get()) }
-        factory { GetHealthyRecipeByIdUseCase(get()) }
-        factory { IsHealthyRecipeFavoriteUseCase(get()) }
-        factory { UpdateHealthyRecipeFavoriteUseCase(get()) }
-    }
-    val dataModule = module {
-        singleOf(::MockHealthyRecipeLocalDataSourceImpl) {
-            bind<HealthyRecipeLocalDataSource>()
-        }
-        singleOf(::MockWellnessNewsLocalDataSourceImpl) {
-            bind<WellnessNewsLocalDataSource>()
-        }
-        singleOf(::HealthyRecipeRepositoryImpl) {
-            bind<HealthyRecipeRepository>()
-        }
-        singleOf(::HomeContentRepositoryImpl) {
-            bind<HomeContentRepository>()
-        }
-    }
 }
