@@ -36,7 +36,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
@@ -45,17 +44,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.zIndex
 import br.com.fabfdev.tabelanutricional.R
+import br.com.fabfdev.tabelanutricional.core.ui.button.*
+import br.com.fabfdev.tabelanutricional.core.ui.theme.*
 import br.com.fabfdev.tabelanutricional.data.model.HealthyRecipe
-import br.com.fabfdev.tabelanutricional.data.model.mock.mockHealthyRecipes
-import br.com.fabfdev.tabelanutricional.ui.component.BackButton
-import br.com.fabfdev.tabelanutricional.ui.component.LoveButton
-import br.com.fabfdev.tabelanutricional.ui.component.PrimaryButton
 import br.com.fabfdev.tabelanutricional.ui.component.healthyrecipedetails.HealthyRecipeMainInfo
 import br.com.fabfdev.tabelanutricional.ui.component.healthyrecipedetails.HealthyRecipeNutrientBar
 import br.com.fabfdev.tabelanutricional.ui.screen.moredetails.HealthyRecipeMoreDetailsScreen
-import br.com.fabfdev.tabelanutricional.ui.theme.LocalSizing
-import br.com.fabfdev.tabelanutricional.ui.theme.Primary
-import br.com.fabfdev.tabelanutricional.ui.theme.TabelaNutricionalTheme
 import kotlinx.coroutines.launch
 
 private const val MAX_NUTRIENT_BAR_VALUE = 35f

@@ -18,11 +18,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import br.com.fabfdev.tabelanutricional.R
-import br.com.fabfdev.tabelanutricional.ui.theme.LocalSizing
-import br.com.fabfdev.tabelanutricional.ui.theme.Primary
-import br.com.fabfdev.tabelanutricional.ui.theme.SurfaceElement
-import br.com.fabfdev.tabelanutricional.ui.theme.TabelaNutricionalTheme
-import br.com.fabfdev.tabelanutricional.ui.theme.Typography
+import br.com.fabfdev.tabelanutricional.core.ui.theme.*
 import kotlin.math.roundToInt
 
 private const val DEFAULT_MAX_NUTRIENT_VALUE = 100f

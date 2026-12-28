@@ -1,4 +1,4 @@
-package br.com.fabfdev.tabelanutricional.ui.theme
+package br.com.fabfdev.tabelanutricional.core.ui.theme
 
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.Dp

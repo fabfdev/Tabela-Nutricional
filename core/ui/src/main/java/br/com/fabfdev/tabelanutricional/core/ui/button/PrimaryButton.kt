@@ -1,4 +1,4 @@
-package br.com.fabfdev.tabelanutricional.ui.component
+package br.com.fabfdev.tabelanutricional.core.ui.button
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -9,10 +9,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import br.com.fabfdev.tabelanutricional.ui.theme.LocalSizing
-import br.com.fabfdev.tabelanutricional.ui.theme.Primary
-import br.com.fabfdev.tabelanutricional.ui.theme.TabelaNutricionalTheme
-import br.com.fabfdev.tabelanutricional.ui.theme.Typography
+import br.com.fabfdev.tabelanutricional.core.ui.theme.LocalSizing
+import br.com.fabfdev.tabelanutricional.core.ui.theme.Primary
+import br.com.fabfdev.tabelanutricional.core.ui.theme.TabelaNutricionalTheme
+import br.com.fabfdev.tabelanutricional.core.ui.theme.Typography
 
 @Composable
 fun PrimaryButton(modifier: Modifier = Modifier, text: String, onClick: () -> Unit) {

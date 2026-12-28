@@ -27,10 +27,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import br.com.fabfdev.tabelanutricional.R
-import br.com.fabfdev.tabelanutricional.ui.theme.LocalSizing
-import br.com.fabfdev.tabelanutricional.ui.theme.Secondary
-import br.com.fabfdev.tabelanutricional.ui.theme.TabelaNutricionalTheme
-import br.com.fabfdev.tabelanutricional.ui.theme.Typography
+import br.com.fabfdev.tabelanutricional.core.ui.theme.*
 
 private const val NOTIFICATION_BADGE_CIRCLE_RADIUS_RATIO = 6
 private const val NOTIFICATION_BADGE_CIRCLE_RADIUS_DIVIDER = 1.5f
@@ -106,7 +103,7 @@ fun WelcomeHeader(
                             )
                         }
                     },
-                painter = painterResource(id = R.drawable.ic_bell),
+                painter = painterResource(id = br.com.fabfdev.tabelanutricional.core.ui.R.drawable.ic_bell),
                 contentDescription = stringResource(id = R.string.botao_notificacoes)
             )
         }

@@ -25,13 +25,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import br.com.fabfdev.tabelanutricional.R
+import br.com.fabfdev.tabelanutricional.core.ui.theme.*
 import br.com.fabfdev.tabelanutricional.data.model.HealthyRecipe
 import br.com.fabfdev.tabelanutricional.data.model.mock.mockHealthyRecipes
 import br.com.fabfdev.tabelanutricional.ui.component.healthyrecipemoredetails.HealthyRecipeNutrientInfo
-import br.com.fabfdev.tabelanutricional.ui.theme.LocalSizing
-import br.com.fabfdev.tabelanutricional.ui.theme.SurfaceElement
-import br.com.fabfdev.tabelanutricional.ui.theme.TabelaNutricionalTheme
-import br.com.fabfdev.tabelanutricional.ui.theme.Typography
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

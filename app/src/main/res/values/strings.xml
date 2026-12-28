@@ -8,8 +8,6 @@
     <string name="imagem_noticia_saude_em_foco">Imagem de notícia da sessão saúde em foco</string>
     <string name="titulo_tabela_nutricional">Tabela nutricional</string>
     <string name="imagem_item_tabela_nutricional">Imagem de item da sessão tabela nutricional</string>
-    <string name="botao_coracao">Botão coração</string>
-    <string name="botao_voltar">Botão voltar</string>
     <string name="mais_detalhes">Mais detalhes</string>
     <string name="valor_kcal">%1$s kcal</string>
     <string name="valor_g">%1$s g</string>

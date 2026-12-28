@@ -20,11 +20,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import br.com.fabfdev.tabelanutricional.R
+import br.com.fabfdev.tabelanutricional.core.ui.theme.*
 import br.com.fabfdev.tabelanutricional.data.model.WellnessNews
 import br.com.fabfdev.tabelanutricional.data.model.WellnessNewsTag
-import br.com.fabfdev.tabelanutricional.ui.theme.LocalSizing
-import br.com.fabfdev.tabelanutricional.ui.theme.TabelaNutricionalTheme
-import br.com.fabfdev.tabelanutricional.ui.theme.Typography
 
 @Composable
 fun WellnessNewsCard(modifier: Modifier = Modifier, wellnessNews: WellnessNews) {

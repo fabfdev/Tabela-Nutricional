@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "TabelaNutricional"
 include(":app")
+include(":core:ui")
