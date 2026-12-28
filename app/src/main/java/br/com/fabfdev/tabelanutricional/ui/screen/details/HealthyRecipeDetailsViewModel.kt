@@ -2,9 +2,9 @@ package br.com.fabfdev.tabelanutricional.ui.screen.details
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import br.com.fabfdev.tabelanutricional.domain.usecase.GetHealthyRecipeByIdUseCase
-import br.com.fabfdev.tabelanutricional.domain.usecase.IsHealthyRecipeFavoriteUseCase
-import br.com.fabfdev.tabelanutricional.domain.usecase.UpdateHealthyRecipeFavoriteUseCase
+import br.com.fabfdev.tabelanutricional.core.domain.usecase.GetHealthyRecipeByIdUseCase
+import br.com.fabfdev.tabelanutricional.core.domain.usecase.IsHealthyRecipeFavoriteUseCase
+import br.com.fabfdev.tabelanutricional.core.domain.usecase.UpdateHealthyRecipeFavoriteUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update

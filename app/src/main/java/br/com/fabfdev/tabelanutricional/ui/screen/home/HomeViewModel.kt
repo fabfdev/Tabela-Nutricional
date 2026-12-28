@@ -2,7 +2,7 @@ package br.com.fabfdev.tabelanutricional.ui.screen.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import br.com.fabfdev.tabelanutricional.domain.usecase.GetHomeContentUseCase
+import br.com.fabfdev.tabelanutricional.core.domain.usecase.GetHomeContentUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

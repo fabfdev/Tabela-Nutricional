@@ -1,9 +1,9 @@
-package br.com.fabfdev.tabelanutricional.data.repository
+package br.com.fabfdev.tabelanutricional.core.data.repository
 
 import br.com.fabfdev.tabelanutricional.core.data.datasource.HealthyRecipeLocalDataSource
 import br.com.fabfdev.tabelanutricional.core.data.datasource.WellnessNewsLocalDataSource
-import br.com.fabfdev.tabelanutricional.domain.model.HomeContent
-import br.com.fabfdev.tabelanutricional.domain.repository.HomeContentRepository
+import br.com.fabfdev.tabelanutricional.core.domain.model.HomeContent
+import br.com.fabfdev.tabelanutricional.core.domain.repository.HomeContentRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

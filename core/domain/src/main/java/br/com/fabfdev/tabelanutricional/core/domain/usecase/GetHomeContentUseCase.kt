@@ -1,7 +1,7 @@
-package br.com.fabfdev.tabelanutricional.domain.usecase
+package br.com.fabfdev.tabelanutricional.core.domain.usecase
 
-import br.com.fabfdev.tabelanutricional.domain.model.HomeContent
-import br.com.fabfdev.tabelanutricional.domain.repository.HomeContentRepository
+import br.com.fabfdev.tabelanutricional.core.domain.model.HomeContent
+import br.com.fabfdev.tabelanutricional.core.domain.repository.HomeContentRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 

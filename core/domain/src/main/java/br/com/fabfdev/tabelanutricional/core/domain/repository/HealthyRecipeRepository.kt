@@ -1,4 +1,4 @@
-package br.com.fabfdev.tabelanutricional.domain.repository
+package br.com.fabfdev.tabelanutricional.core.domain.repository
 
 import br.com.fabfdev.tabelanutricional.core.model.HealthyRecipe
 

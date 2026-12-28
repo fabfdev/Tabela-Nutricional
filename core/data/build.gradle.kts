@@ -21,7 +21,7 @@ android {
 }
 
 dependencies {
-    api(project(":core:model"))
+    implementation(project(":core:domain"))
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)
     implementation(libs.material)
