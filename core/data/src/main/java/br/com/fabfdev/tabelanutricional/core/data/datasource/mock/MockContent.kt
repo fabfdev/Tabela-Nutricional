@@ -6,6 +6,7 @@ import br.com.fabfdev.tabelanutricional.core.model.NutrientType
 import br.com.fabfdev.tabelanutricional.core.model.NutrientUnit
 import br.com.fabfdev.tabelanutricional.core.model.WellnessNews
 import br.com.fabfdev.tabelanutricional.core.model.WellnessNewsTag
+import java.util.UUID
 
 val mockWellnessNews = listOf(
     WellnessNews(
@@ -134,6 +135,7 @@ private val referenceRecipe = HealthyRecipe(
 val mockHealthyRecipes = listOf(
     referenceRecipe,
     referenceRecipe.copy(
+        id = UUID.randomUUID(),
         name = "Omelete de queijo e espinafre",
         imageKey = "img_cheese_and_spinach_omelette",
         calories = referenceRecipe.calories.copy(value = 280.10f),
@@ -141,6 +143,7 @@ val mockHealthyRecipes = listOf(
         carbohydrates = referenceRecipe.carbohydrates.copy(value = 10.30f),
     ),
     referenceRecipe.copy(
+        id = UUID.randomUUID(),
         name = "Panqueca de aveia e banana",
         imageKey = "img_oatmeal_and_banana_pancakes",
         calories = referenceRecipe.calories.copy(value = 250.60f),
@@ -148,6 +151,7 @@ val mockHealthyRecipes = listOf(
         carbohydrates = referenceRecipe.carbohydrates.copy(value = 4.20f),
     ),
     referenceRecipe.copy(
+        id = UUID.randomUUID(),
         name = "Tofu grelhado",
         imageKey = "img_grilled_tofu",
         calories = referenceRecipe.calories.copy(value = 221.15f),
@@ -155,6 +159,7 @@ val mockHealthyRecipes = listOf(
         carbohydrates = referenceRecipe.carbohydrates.copy(value = 18.40f),
     ),
     referenceRecipe.copy(
+        id = UUID.randomUUID(),
         name = "Iogurte natural com granola",
         imageKey = "img_natural_yogurt_with_granola",
         calories = referenceRecipe.calories.copy(value = 190.30f),
