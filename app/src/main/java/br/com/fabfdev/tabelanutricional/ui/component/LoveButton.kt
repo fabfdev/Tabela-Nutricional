@@ -26,8 +26,12 @@ import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
-fun LoveButton(modifier: Modifier = Modifier, onClick: (isSelected: Boolean) -> Unit) {
-    var isSelected by remember { mutableStateOf(false) }
+fun LoveButton(
+    modifier: Modifier = Modifier,
+    isSelected: Boolean = false,
+    onClick: (isSelected: Boolean) -> Unit
+) {
+    var isSelected by remember { mutableStateOf(isSelected) }
     var isPressed by remember { mutableStateOf(false) }
 
     val color by animateColorAsState(

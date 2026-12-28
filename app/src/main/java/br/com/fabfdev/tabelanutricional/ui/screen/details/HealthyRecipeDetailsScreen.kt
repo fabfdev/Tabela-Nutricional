@@ -64,145 +64,161 @@ private const val HEALTHY_RECIPE_IMAGE_ROTATION = 360f
 @Composable
 fun HealthyRecipeDetailsScreen(
     modifier: Modifier = Modifier,
-    healthyRecipe: HealthyRecipe,
+    id: String,
+    uiState: HealthyRecipeDetailsUiState,
+    onEvent: (HealthyRecipeDetailsEvent) -> Unit,
     onNavigateBack: () -> Unit,
-    onFavoriteClick: (Boolean) -> Unit,
 ) {
-    val sizing = LocalSizing.current
-    var isImageVisible by remember { mutableStateOf(false) }
-    val scale = remember { Animatable(initialValue = 0f) }
-    val rotation = remember { Animatable(initialValue = 0f) }
-
-    var showMoreDetails by remember { mutableStateOf(false) }
-    val coroutineScope = rememberCoroutineScope()
-    val moreDetailsSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-
     LaunchedEffect(key1 = Unit) {
-        isImageVisible = true
-        scale.animateTo(
-            targetValue = HEALTHY_RECIPE_IMAGE_SCALE,
-            animationSpec = tween(
-                durationMillis = HEALTHY_RECIPE_IMAGE_ANIMATION_DURATION_IN_MILLIS,
-                easing = FastOutSlowInEasing
-            )
-        )
+        onEvent(HealthyRecipeDetailsEvent.FindHealthyRecipeById(id = id))
     }
 
-    LaunchedEffect(key1 = Unit) {
-        rotation.animateTo(
-            targetValue = HEALTHY_RECIPE_IMAGE_ROTATION,
-            animationSpec = tween(
-                durationMillis = HEALTHY_RECIPE_IMAGE_ANIMATION_DURATION_IN_MILLIS,
-                easing = LinearEasing
-            )
-        )
-    }
+    uiState.healthyRecipe?.let { healthyRecipe ->
+        val sizing = LocalSizing.current
+        var isImageVisible by remember { mutableStateOf(false) }
+        val scale = remember { Animatable(initialValue = 0f) }
+        val rotation = remember { Animatable(initialValue = 0f) }
 
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(sizing.lg),
-            verticalArrangement = Arrangement.spacedBy(sizing.md)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                BackButton(
-                    modifier = Modifier.shadow(
-                        elevation = sizing.lg,
-                        shape = CircleShape,
-                        spotColor = Primary
-                    ),
-                    onClick = onNavigateBack
+        var showMoreDetails by remember { mutableStateOf(false) }
+        val coroutineScope = rememberCoroutineScope()
+        val moreDetailsSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
+        LaunchedEffect(key1 = Unit) {
+            isImageVisible = true
+            scale.animateTo(
+                targetValue = HEALTHY_RECIPE_IMAGE_SCALE,
+                animationSpec = tween(
+                    durationMillis = HEALTHY_RECIPE_IMAGE_ANIMATION_DURATION_IN_MILLIS,
+                    easing = FastOutSlowInEasing
                 )
-                LoveButton(
-                    modifier = Modifier.shadow(
-                        elevation = sizing.lg,
-                        shape = CircleShape,
-                        spotColor = Primary
-                    ),
-                    onClick = { isSelected ->
-                        onFavoriteClick(isSelected)
-                    }
-                )
-            }
-
-            if (isImageVisible) {
-                Image(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .graphicsLayer {
-                            scaleX = scale.value
-                            scaleY = scale.value
-                            rotationZ = rotation.value
-                        }
-                        .align(Alignment.CenterHorizontally),
-                    painter = painterResource(id = R.drawable.img_dish_with_shadow),
-                    contentScale = ContentScale.FillWidth,
-                    contentDescription = stringResource(id = R.string.imagem_item_tabela_nutricional)
-                )
-            }
-
-            HealthyRecipeMainInfo(
-                recipeName = healthyRecipe.name,
-                calories = healthyRecipe.calories.value,
-                totalPortionInGrams = healthyRecipe.totalPortionInGrams
             )
+        }
 
-            HealthyRecipeNutrientBarList(
-                modifier = Modifier.padding(horizontal = sizing.md),
-                healthyRecipe = healthyRecipe,
-            )
-
-            Spacer(modifier = Modifier.height(sizing.sm))
-
-            PrimaryButton(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(sizing.x3l)
-                    .padding(horizontal = sizing.md),
-                text = stringResource(id = R.string.mais_detalhes),
-                onClick = {
-                    showMoreDetails = true
-                }
+        LaunchedEffect(key1 = Unit) {
+            rotation.animateTo(
+                targetValue = HEALTHY_RECIPE_IMAGE_ROTATION,
+                animationSpec = tween(
+                    durationMillis = HEALTHY_RECIPE_IMAGE_ANIMATION_DURATION_IN_MILLIS,
+                    easing = LinearEasing
+                )
             )
         }
 
         Box(
-            modifier = Modifier
-                .zIndex(-1f)
-                .align(Alignment.BottomStart)
-                .clip(RoundedCornerShape(topStart = sizing.xl, topEnd = sizing.xl))
-                .background(MaterialTheme.colorScheme.surface)
-                .fillMaxWidth()
-                .fillMaxHeight(0.8f)
-        )
+            modifier = modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(sizing.lg),
+                verticalArrangement = Arrangement.spacedBy(sizing.md)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    BackButton(
+                        modifier = Modifier.shadow(
+                            elevation = sizing.lg,
+                            shape = CircleShape,
+                            spotColor = Primary
+                        ),
+                        onClick = {
+                            onEvent(HealthyRecipeDetailsEvent.OnBackPressed)
+                            onNavigateBack()
+                        }
+                    )
+                    LoveButton(
+                        modifier = Modifier.shadow(
+                            elevation = sizing.lg,
+                            shape = CircleShape,
+                            spotColor = Primary
+                        ),
+                        isSelected = uiState.isFavorite,
+                        onClick = { isSelected ->
+                            onEvent(
+                                HealthyRecipeDetailsEvent.UpdateIsFavorite(
+                                    id = id,
+                                    isFavorite = isSelected
+                                )
+                            )
+                        }
+                    )
+                }
 
-        if (showMoreDetails) {
-            LaunchedEffect(key1 = moreDetailsSheetState) {
-                moreDetailsSheetState.show()
+                if (isImageVisible) {
+                    Image(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .graphicsLayer {
+                                scaleX = scale.value
+                                scaleY = scale.value
+                                rotationZ = rotation.value
+                            }
+                            .align(Alignment.CenterHorizontally),
+                        painter = painterResource(id = R.drawable.img_dish_with_shadow),
+                        contentScale = ContentScale.FillWidth,
+                        contentDescription = stringResource(id = R.string.imagem_item_tabela_nutricional)
+                    )
+                }
+
+                HealthyRecipeMainInfo(
+                    recipeName = healthyRecipe.name,
+                    calories = healthyRecipe.calories.value,
+                    totalPortionInGrams = healthyRecipe.totalPortionInGrams
+                )
+
+                HealthyRecipeNutrientBarList(
+                    modifier = Modifier.padding(horizontal = sizing.md),
+                    healthyRecipe = healthyRecipe,
+                )
+
+                Spacer(modifier = Modifier.height(sizing.sm))
+
+                PrimaryButton(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(sizing.x3l)
+                        .padding(horizontal = sizing.md),
+                    text = stringResource(id = R.string.mais_detalhes),
+                    onClick = {
+                        showMoreDetails = true
+                    }
+                )
             }
 
-            HealthyRecipeMoreDetailsScreen(
-                sheetState = moreDetailsSheetState,
-                healthyRecipe = healthyRecipe,
-                onDismiss = {
-                    coroutineScope.launch {
-                        moreDetailsSheetState.hide()
-                    }.invokeOnCompletion {
-                        if (!moreDetailsSheetState.isVisible) {
-                            showMoreDetails = false
+            Box(
+                modifier = Modifier
+                    .zIndex(-1f)
+                    .align(Alignment.BottomStart)
+                    .clip(RoundedCornerShape(topStart = sizing.xl, topEnd = sizing.xl))
+                    .background(MaterialTheme.colorScheme.surface)
+                    .fillMaxWidth()
+                    .fillMaxHeight(0.8f)
+            )
+
+            if (showMoreDetails) {
+                LaunchedEffect(key1 = moreDetailsSheetState) {
+                    moreDetailsSheetState.show()
+                }
+
+                HealthyRecipeMoreDetailsScreen(
+                    sheetState = moreDetailsSheetState,
+                    healthyRecipe = healthyRecipe,
+                    onDismiss = {
+                        coroutineScope.launch {
+                            moreDetailsSheetState.hide()
+                        }.invokeOnCompletion {
+                            if (!moreDetailsSheetState.isVisible) {
+                                showMoreDetails = false
+                            }
                         }
                     }
-                }
-            )
+                )
+            }
         }
     }
 }
@@ -243,9 +259,10 @@ fun HealthyRecipeNutrientBarList(modifier: Modifier = Modifier, healthyRecipe: H
 private fun HealthyRecipeDetailsScreenPreview() {
     TabelaNutricionalTheme {
         HealthyRecipeDetailsScreen(
-            healthyRecipe = mockHealthyRecipes.first(),
+            id = "",
+            uiState = HealthyRecipeDetailsUiState(),
+            onEvent = {},
             onNavigateBack = {},
-            onFavoriteClick = {}
         )
     }
 }

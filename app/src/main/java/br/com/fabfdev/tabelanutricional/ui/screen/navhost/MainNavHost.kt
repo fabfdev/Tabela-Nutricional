@@ -11,6 +11,7 @@ import br.com.fabfdev.tabelanutricional.core.navigation.UiArgument
 import br.com.fabfdev.tabelanutricional.core.navigation.UiRoute
 import br.com.fabfdev.tabelanutricional.data.model.mock.mockHealthyRecipes
 import br.com.fabfdev.tabelanutricional.ui.screen.details.HealthyRecipeDetailsScreen
+import br.com.fabfdev.tabelanutricional.ui.screen.details.HealthyRecipeDetailsViewModel
 import br.com.fabfdev.tabelanutricional.ui.screen.home.HomeScreen
 import br.com.fabfdev.tabelanutricional.ui.screen.home.HomeViewModel
 import org.koin.androidx.compose.koinViewModel
@@ -20,6 +21,9 @@ fun MainNavHost(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
     val homeViewModel = koinViewModel<HomeViewModel>()
     val homeUiState by homeViewModel.uiState.collectAsStateWithLifecycle()
+
+    val healthyRecipeDetailsViewModel = koinViewModel<HealthyRecipeDetailsViewModel>()
+    val healthyRecipeDetailsUiState by healthyRecipeDetailsViewModel.uiState.collectAsStateWithLifecycle()
 
     NavHost(
         modifier = modifier,
@@ -45,9 +49,10 @@ fun MainNavHost(modifier: Modifier = Modifier) {
                 if (healthyRecipe == null) return@composable
 
                 HealthyRecipeDetailsScreen(
-                    healthyRecipe = healthyRecipe,
+                    id = healthyRecipeId,
+                    uiState = healthyRecipeDetailsUiState,
+                    onEvent = healthyRecipeDetailsViewModel::onEvent,
                     onNavigateBack = { navController.popBackStack() },
-                    onFavoriteClick = {}
                 )
             }
         }
