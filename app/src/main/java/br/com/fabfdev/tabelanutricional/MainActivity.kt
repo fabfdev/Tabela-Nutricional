@@ -18,13 +18,14 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             TabelaNutricionalTheme {
-                Scaffold(
+                /*Scaffold(
                     modifier = Modifier.fillMaxSize(),
                     containerColor = MaterialTheme.colorScheme.surface,
                     contentColor = MaterialTheme.colorScheme.onBackground
                 ) { innerPadding ->
                     MainNavHost(modifier = Modifier.padding(innerPadding))
-                }
+                }*/
+                MainNavHost()
             }
         }
     }
