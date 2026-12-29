@@ -1,5 +1,6 @@
 package br.com.fabfdev.tabelanutricional.feature.signin
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.fabfdev.tabelanutricional.core.domain.usecase.IsUserSignedInUseCase
@@ -86,7 +87,8 @@ class SignInViewModel(
             _uiState.update { it.copy(isLoading = true) }
             delay(3.seconds)
             updateUserSignedInUseCase(isSignedIn = true)
-            _effect.send(SignInEffect.NavigateToHome)
+                .onSuccess { _effect.send(SignInEffect.NavigateToHome) }
+                .onFailure { Log.d("SignInViewModel", it.message.toString()) }
         }
     }
 

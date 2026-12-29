@@ -39,7 +39,8 @@ fun WelcomeHeader(
     modifier: Modifier = Modifier,
     username: String,
     hasNewNotification: Boolean = true,
-    onNotificationBellClick: () -> Unit
+    onNotificationBellClick: () -> Unit,
+    onSignOut: () -> Unit,
 ) {
     val sizing = LocalSizing.current
     var hasNewNotification by remember { mutableStateOf(hasNewNotification) }
@@ -107,6 +108,16 @@ fun WelcomeHeader(
                 contentDescription = stringResource(id = R.string.botao_notificacoes)
             )
         }
+        IconButton(
+            onClick = onSignOut
+        ) {
+            Icon(
+                modifier = Modifier,
+                painter = painterResource(id = R.drawable.ic_log_out),
+                contentDescription = "",
+                tint = MaterialTheme.colorScheme.secondary,
+            )
+        }
     }
 }
 
@@ -115,7 +126,11 @@ fun WelcomeHeader(
 private fun WelcomeHeaderWithNotificationPreview() {
     val sizing = LocalSizing.current
     TabelaNutricionalTheme {
-        WelcomeHeader(modifier = Modifier.padding(sizing.md), username = "Felipe") { }
+        WelcomeHeader(
+            modifier = Modifier.padding(sizing.md),
+            username = "Felipe",
+            onNotificationBellClick = {},
+            onSignOut = {})
     }
 }
 
@@ -127,7 +142,9 @@ private fun WelcomeHeaderWithoutNotificationPreview() {
         WelcomeHeader(
             modifier = Modifier.padding(sizing.md),
             hasNewNotification = false,
-            username = "Fernanda"
-        ) { }
+            username = "Fernanda",
+            onNotificationBellClick = {},
+            onSignOut = {}
+        )
     }
 }

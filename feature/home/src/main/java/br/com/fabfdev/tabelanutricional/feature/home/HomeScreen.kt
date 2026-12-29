@@ -61,7 +61,13 @@ fun HomeScreen(
                 Column(
                     modifier = Modifier.padding(sizing.md)
                 ) {
-                    WelcomeHeader(username = uiState.userName.orEmpty()) { }
+                    WelcomeHeader(
+                        username = uiState.userName.orEmpty(),
+                        onNotificationBellClick = {},
+                        onSignOut = {
+                            onEvent(HomeEvent.SignOut)
+                        },
+                    )
                     Spacer(modifier = Modifier.height(sizing.x2l))
                     Text(
                         text = stringResource(id = R.string.titulo_saude_em_foco),
@@ -137,7 +143,7 @@ private fun HomeScreenPreview() {
         HomeScreen(
             uiState = HomeUiState(),
             onEvent = {},
-            onNavigateToDetails = {}
+            onNavigateToDetails = {},
         )
     }
 }

@@ -16,6 +16,7 @@ import br.com.fabfdev.tabelanutricional.core.navigation.UiArgument
 import br.com.fabfdev.tabelanutricional.core.navigation.UiRoute
 import br.com.fabfdev.tabelanutricional.feature.details.details.HealthyRecipeDetailsScreen
 import br.com.fabfdev.tabelanutricional.feature.details.details.HealthyRecipeDetailsViewModel
+import br.com.fabfdev.tabelanutricional.feature.home.HomeEffect
 import br.com.fabfdev.tabelanutricional.feature.home.HomeScreen
 import br.com.fabfdev.tabelanutricional.feature.home.HomeViewModel
 import br.com.fabfdev.tabelanutricional.feature.signin.SignInEffect
@@ -71,6 +72,22 @@ fun MainNavHost(modifier: Modifier = Modifier) {
         }
 
         composable<UiRoute.Home> {
+            val lifecycleOwner = LocalLifecycleOwner.current
+
+            LaunchedEffect(key1 = homeViewModel, key2 = lifecycleOwner) {
+                lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                    homeViewModel.effect.collect { effect ->
+                        when (effect) {
+                            HomeEffect.NavigateToSignIn -> {
+                                navController.navigate(UiRoute.SignIn) {
+                                    popUpTo<UiRoute.Home> { inclusive = true }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
             HomeScreen(
                 uiState = homeUiState,
                 onEvent = homeViewModel::onEvent,
