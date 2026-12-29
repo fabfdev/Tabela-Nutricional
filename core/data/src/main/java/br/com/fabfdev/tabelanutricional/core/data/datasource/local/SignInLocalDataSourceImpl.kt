@@ -2,8 +2,10 @@ package br.com.fabfdev.tabelanutricional.core.data.datasource.local
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.dataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.preferencesDataStore
 import br.com.fabfdev.tabelanutricional.core.data.datasource.SignInLocalDataSource
 import kotlinx.coroutines.flow.Flow
@@ -25,7 +27,7 @@ class SignInLocalDataSourceImpl(
             .map { it[IS_SIGNED_IN] ?: false }
 
     override suspend fun setSignedIn(value: Boolean) {
-        TODO("Not yet implemented")
+        context.dataStore.edit { it[IS_SIGNED_IN] = value }
     }
 
 }

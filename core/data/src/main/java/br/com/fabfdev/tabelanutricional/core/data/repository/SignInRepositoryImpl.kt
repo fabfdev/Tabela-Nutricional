@@ -12,7 +12,7 @@ class SignInRepositoryImpl(
         get() = signInLocalDataSource.isSignedIn
 
     override suspend fun setSignedIn(value: Boolean) {
-        TODO("Not yet implemented")
+        signInLocalDataSource.setSignedIn(value)
     }
 
 }

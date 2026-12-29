@@ -2,7 +2,8 @@ package br.com.fabfdev.tabelanutricional.feature.signin
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import br.com.fabfdev.tabelanutricional.core.domain.usecase.IsUserSignedIn
+import br.com.fabfdev.tabelanutricional.core.domain.usecase.IsUserSignedInUseCase
+import br.com.fabfdev.tabelanutricional.core.domain.usecase.UpdateUserSignedInUseCase
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,7 +20,8 @@ import kotlin.time.Duration.Companion.seconds
 private val EMAIL_REGEX = Regex("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
 
 class SignInViewModel(
-    isUserSignedIn: IsUserSignedIn,
+    isUserSignedInUseCase: IsUserSignedInUseCase,
+    private val updateUserSignedInUseCase: UpdateUserSignedInUseCase,
 ): ViewModel() {
 
     private val _uiState = MutableStateFlow(SignInUiState())
@@ -28,7 +30,7 @@ class SignInViewModel(
     private val _effect = Channel<SignInEffect>(Channel.BUFFERED)
     val effect = _effect.receiveAsFlow()
 
-    val isSignedIn: StateFlow<Boolean?> = isUserSignedIn()
+    val isSignedIn: StateFlow<Boolean?> = isUserSignedInUseCase()
         .take(1)
         .stateIn(
             scope = viewModelScope,
@@ -83,6 +85,7 @@ class SignInViewModel(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
             delay(3.seconds)
+            updateUserSignedInUseCase(isSignedIn = true)
             _effect.send(SignInEffect.NavigateToHome)
         }
     }
