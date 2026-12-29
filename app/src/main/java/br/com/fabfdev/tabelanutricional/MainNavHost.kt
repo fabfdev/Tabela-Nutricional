@@ -14,6 +14,7 @@ import br.com.fabfdev.tabelanutricional.feature.details.details.HealthyRecipeDet
 import br.com.fabfdev.tabelanutricional.feature.details.details.HealthyRecipeDetailsViewModel
 import br.com.fabfdev.tabelanutricional.feature.home.HomeScreen
 import br.com.fabfdev.tabelanutricional.feature.home.HomeViewModel
+import br.com.fabfdev.tabelanutricional.feature.signin.SignInScreen
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -28,8 +29,16 @@ fun MainNavHost(modifier: Modifier = Modifier) {
     NavHost(
         modifier = modifier,
         navController = navController,
-        startDestination = UiRoute.Home,
+        startDestination = UiRoute.SignIn,
     ) {
+        composable<UiRoute.SignIn> {
+            SignInScreen(
+                onNavigateToHome = {
+                    navController.navigate(UiRoute.Home)
+                }
+            )
+        }
+
         composable<UiRoute.Home> {
             HomeScreen(
                 uiState = homeUiState,
