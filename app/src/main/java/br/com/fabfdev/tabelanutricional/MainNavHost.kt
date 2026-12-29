@@ -26,6 +26,7 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun MainNavHost(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
+
     val signInViewModel = koinViewModel<SignInViewModel>()
     val signInUiState by signInViewModel.uiState.collectAsStateWithLifecycle()
 
@@ -35,10 +36,13 @@ fun MainNavHost(modifier: Modifier = Modifier) {
     val healthyRecipeDetailsViewModel = koinViewModel<HealthyRecipeDetailsViewModel>()
     val healthyRecipeDetailsUiState by healthyRecipeDetailsViewModel.uiState.collectAsStateWithLifecycle()
 
+    val isSignedIn by signInViewModel.isSignedIn.collectAsStateWithLifecycle()
+    val signedIn = isSignedIn ?: return
+
     NavHost(
         modifier = modifier,
         navController = navController,
-        startDestination = UiRoute.SignIn,
+        startDestination = if (signedIn) UiRoute.Home else UiRoute.SignIn,
     ) {
         composable<UiRoute.SignIn> {
             val lifecycleOwner = LocalLifecycleOwner.current

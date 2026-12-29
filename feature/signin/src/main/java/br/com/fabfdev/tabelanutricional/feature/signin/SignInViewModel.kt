@@ -2,24 +2,39 @@ package br.com.fabfdev.tabelanutricional.feature.signin
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import br.com.fabfdev.tabelanutricional.core.domain.usecase.IsUserSignedIn
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.seconds
 
 private val EMAIL_REGEX = Regex("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
 
-class SignInViewModel : ViewModel() {
+class SignInViewModel(
+    isUserSignedIn: IsUserSignedIn,
+): ViewModel() {
 
     private val _uiState = MutableStateFlow(SignInUiState())
     val uiState = _uiState.asStateFlow()
 
     private val _effect = Channel<SignInEffect>(Channel.BUFFERED)
     val effect = _effect.receiveAsFlow()
+
+    val isSignedIn: StateFlow<Boolean?> = isUserSignedIn()
+        .take(1)
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = null,
+        )
 
     fun onEvent(event: SignInEvent) {
         when (event) {
