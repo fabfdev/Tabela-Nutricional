@@ -33,7 +33,7 @@ fun PrimaryButton(
         enabled = !isLoading
     ) {
         if (isLoading) {
-            CircularProgressIndicator(color = MaterialTheme.colorScheme.surface)
+            CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
         } else {
             Text(
                 text = text,

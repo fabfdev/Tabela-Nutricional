@@ -4,7 +4,7 @@ data class SignInUiState(
     val email: String = "",
     val password: String = "",
     val keepConnected: Boolean = true,
-    val emailError: String? = null,
-    val passwordError: String? = null,
+    val isEmailError: Boolean = false,
+    val isPasswordError: Boolean = false,
     val isLoading: Boolean = false,
 )

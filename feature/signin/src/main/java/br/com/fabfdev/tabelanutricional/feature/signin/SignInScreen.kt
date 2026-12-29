@@ -122,7 +122,8 @@ fun SignInScreen(
                             email = entry
                             onEvent(SignInEvent.EmailChanged(entry))
                         },
-                        placeholder = "seu@email.com"
+                        placeholder = "seu@email.com",
+                        error = if (uiState.isEmailError) "E-mail inválido" else null
                     )
                     Spacer(modifier = Modifier.height(sizing.md))
                     PasswordField(
@@ -131,6 +132,7 @@ fun SignInScreen(
                             entry -> password = entry
                             onEvent(SignInEvent.PasswordChanged(entry))
                         },
+                        error = if (uiState.isPasswordError) "Senha inválida" else null,
                         onDone = {}
                     )
                     LabeledCheckbox(
@@ -146,7 +148,9 @@ fun SignInScreen(
                             .fillMaxWidth()
                             .height(sizing.x3l),
                         text = "Acessar",
-                        onClick = onNavigateToHome,
+                        onClick = {
+                            onEvent(SignInEvent.Submit)
+                        },
                         isLoading = uiState.isLoading,
                     )
                 }
@@ -249,6 +253,7 @@ fun PasswordField(
     modifier: Modifier = Modifier,
     value: String,
     onValueChange: (String) -> Unit,
+    error: String? = null,
     onDone: () -> Unit,
 ) {
     var isVisible by remember { mutableStateOf(false) }
@@ -269,6 +274,7 @@ fun PasswordField(
             imeAction = ImeAction.Done,
         ),
         keyboardActions = KeyboardActions(onDone = { onDone() }),
+        error = error,
         /*trailingIcon = {
             IconButton(onClick = { visible = !visible }) {
                 Icon(

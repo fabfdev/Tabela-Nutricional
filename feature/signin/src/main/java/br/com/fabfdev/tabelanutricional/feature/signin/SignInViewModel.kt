@@ -1,34 +1,77 @@
 package br.com.fabfdev.tabelanutricional.feature.signin
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.seconds
 
-class SignInViewModel: ViewModel() {
+private val EMAIL_REGEX = Regex("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
+
+class SignInViewModel : ViewModel() {
 
     private val _uiState = MutableStateFlow(SignInUiState())
     val uiState = _uiState.asStateFlow()
 
     fun onEvent(event: SignInEvent) {
-        when(event) {
+        when (event) {
             is SignInEvent.EmailChanged -> emailChanged(event.value)
             is SignInEvent.KeepConnectedChanged -> keepConnectedChanged(event.value)
             is SignInEvent.PasswordChanged -> passwordChanged(event.value)
-            SignInEvent.Submit -> TODO()
+            SignInEvent.Submit -> validateFields()
         }
     }
 
     private fun emailChanged(email: String) {
-        _uiState.update { it.copy(email = email, emailError = null) }
+        _uiState.update { it.copy(email = email, isEmailError = false) }
     }
 
     private fun passwordChanged(password: String) {
-        _uiState.update { it.copy(password = password, passwordError = null) }
+        _uiState.update { it.copy(password = password, isPasswordError = false) }
     }
 
     private fun keepConnectedChanged(keepConnected: Boolean) {
         _uiState.update { it.copy(keepConnected = keepConnected) }
+    }
+
+    private fun validateFields() {
+        val current = _uiState.value
+        if (current.isLoading) return
+
+        val isEmailValid = isEmailValid(current.email)
+        val isPasswordValid = isPasswordValid(current.password)
+
+        val canSignIn = isEmailValid && isPasswordValid
+
+        if (canSignIn) {
+            signIn()
+        } else {
+            _uiState.update {
+                it.copy(
+                    isEmailError = !isEmailValid,
+                    isPasswordError = !isPasswordValid,
+                    isLoading = false,
+                )
+            }
+        }
+    }
+
+    private fun signIn() {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true) }
+            delay(3.seconds)
+        }
+    }
+
+    private fun isEmailValid(email: String): Boolean {
+        return EMAIL_REGEX.matches(email)
+    }
+
+    private fun isPasswordValid(password: String): Boolean {
+        return password.isNotBlank()
     }
 
 }
