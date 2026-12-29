@@ -146,7 +146,8 @@ fun SignInScreen(
                             .fillMaxWidth()
                             .height(sizing.x3l),
                         text = "Acessar",
-                        onClick = onNavigateToHome
+                        onClick = onNavigateToHome,
+                        isLoading = uiState.isLoading,
                     )
                 }
                 SignUpFooter(onClick = {})

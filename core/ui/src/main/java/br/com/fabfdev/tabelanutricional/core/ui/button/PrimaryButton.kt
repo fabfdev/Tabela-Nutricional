@@ -3,6 +3,7 @@ package br.com.fabfdev.tabelanutricional.core.ui.button
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -15,7 +16,12 @@ import br.com.fabfdev.tabelanutricional.core.ui.theme.TabelaNutricionalTheme
 import br.com.fabfdev.tabelanutricional.core.ui.theme.Typography
 
 @Composable
-fun PrimaryButton(modifier: Modifier = Modifier, text: String, onClick: () -> Unit) {
+fun PrimaryButton(
+    modifier: Modifier = Modifier,
+    text: String,
+    isLoading: Boolean = false,
+    onClick: () -> Unit
+) {
     val sizing = LocalSizing.current
 
     ElevatedButton(
@@ -23,9 +29,18 @@ fun PrimaryButton(modifier: Modifier = Modifier, text: String, onClick: () -> Un
         colors = ButtonDefaults.elevatedButtonColors(containerColor = Primary),
         elevation = ButtonDefaults.buttonElevation(defaultElevation = sizing.xs),
         shape = RoundedCornerShape(sizing.md),
-        onClick = onClick
+        onClick = onClick,
+        enabled = !isLoading
     ) {
-        Text(text = text, style = Typography.bodyLarge, color = MaterialTheme.colorScheme.onPrimary)
+        if (isLoading) {
+            CircularProgressIndicator(color = MaterialTheme.colorScheme.surface)
+        } else {
+            Text(
+                text = text,
+                style = Typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onPrimary
+            )
+        }
     }
 }
 
@@ -36,6 +51,18 @@ private fun PrimaryButtonPreview() {
         PrimaryButton(
             modifier = Modifier.fillMaxWidth(),
             text = "Mais detalhes"
+        ) { }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun PrimaryButtonProgressPreview() {
+    TabelaNutricionalTheme {
+        PrimaryButton(
+            modifier = Modifier.fillMaxWidth(),
+            text = "Mais detalhes",
+            isLoading = true
         ) { }
     }
 }
