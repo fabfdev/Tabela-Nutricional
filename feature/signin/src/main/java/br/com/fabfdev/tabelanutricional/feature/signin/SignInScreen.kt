@@ -23,7 +23,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -57,12 +56,17 @@ import br.com.fabfdev.tabelanutricional.core.ui.theme.TabelaNutricionalTheme
 import br.com.fabfdev.tabelanutricional.core.ui.theme.Typography
 
 @Composable
-fun SignInScreen(modifier: Modifier = Modifier, onNavigateToHome: () -> Unit) {
+fun SignInScreen(
+    modifier: Modifier = Modifier,
+    uiState: SignInUiState,
+    onEvent: (SignInEvent) -> Unit,
+    onNavigateToHome: () -> Unit,
+) {
     val sizing = LocalSizing.current
 
-    var email by rememberSaveable { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
-    var keepConnected by rememberSaveable { mutableStateOf(true) }
+    var email by rememberSaveable { mutableStateOf(uiState.email) }
+    var password by remember { mutableStateOf(uiState.password) }
+    var keepConnected by rememberSaveable { mutableStateOf(uiState.keepConnected) }
 
     Column(
         modifier = modifier
@@ -114,13 +118,19 @@ fun SignInScreen(modifier: Modifier = Modifier, onNavigateToHome: () -> Unit) {
                     LabeledTextField(
                         label = "E-mail",
                         value = email,
-                        onValueChange = { entry -> email = entry },
+                        onValueChange = { entry ->
+                            email = entry
+                            onEvent(SignInEvent.EmailChanged(entry))
+                        },
                         placeholder = "seu@email.com"
                     )
                     Spacer(modifier = Modifier.height(sizing.md))
                     PasswordField(
                         value = password,
-                        onValueChange = { entry -> password = entry },
+                        onValueChange = {
+                            entry -> password = entry
+                            onEvent(SignInEvent.PasswordChanged(entry))
+                        },
                         onDone = {}
                     )
                     LabeledCheckbox(
@@ -128,6 +138,7 @@ fun SignInScreen(modifier: Modifier = Modifier, onNavigateToHome: () -> Unit) {
                         checked = keepConnected
                     ) {
                         keepConnected = !keepConnected
+                        onEvent(SignInEvent.KeepConnectedChanged(keepConnected))
                     }
                     Spacer(modifier = Modifier.height(sizing.md))
                     PrimaryButton(
@@ -185,6 +196,7 @@ fun LabeledTextField(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     visualTransformation: VisualTransformation = VisualTransformation.None,
     sizing: Sizing = LocalSizing.current,
+    error: String? = null,
     trailingIcon: (@Composable () -> Unit)? = null,
 ) {
     Column(
@@ -211,7 +223,9 @@ fun LabeledTextField(
                 focusedBorderColor = MaterialTheme.colorScheme.onSurface,
                 unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSecondary,
                 focusedPlaceholderColor = MaterialTheme.colorScheme.onSecondary,
-            )
+            ),
+            isError = error != null,
+            supportingText = error?.let { message -> { Text(text = message) } }
         )
     }
 }
@@ -397,6 +411,10 @@ private fun PasswordFieldPreview() {
 @Composable
 private fun SignInScreenPreview() {
     TabelaNutricionalTheme {
-        SignInScreen(onNavigateToHome = {})
+        SignInScreen(
+            onEvent = {},
+            uiState = SignInUiState(),
+            onNavigateToHome = {}
+        )
     }
 }
