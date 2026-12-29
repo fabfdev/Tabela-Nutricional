@@ -1,9 +1,13 @@
 package br.com.fabfdev.tabelanutricional
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -14,6 +18,7 @@ import br.com.fabfdev.tabelanutricional.feature.details.details.HealthyRecipeDet
 import br.com.fabfdev.tabelanutricional.feature.details.details.HealthyRecipeDetailsViewModel
 import br.com.fabfdev.tabelanutricional.feature.home.HomeScreen
 import br.com.fabfdev.tabelanutricional.feature.home.HomeViewModel
+import br.com.fabfdev.tabelanutricional.feature.signin.SignInEffect
 import br.com.fabfdev.tabelanutricional.feature.signin.SignInScreen
 import br.com.fabfdev.tabelanutricional.feature.signin.SignInViewModel
 import org.koin.androidx.compose.koinViewModel
@@ -21,7 +26,6 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun MainNavHost(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
-
     val signInViewModel = koinViewModel<SignInViewModel>()
     val signInUiState by signInViewModel.uiState.collectAsStateWithLifecycle()
 
@@ -37,6 +41,22 @@ fun MainNavHost(modifier: Modifier = Modifier) {
         startDestination = UiRoute.SignIn,
     ) {
         composable<UiRoute.SignIn> {
+            val lifecycleOwner = LocalLifecycleOwner.current
+
+            LaunchedEffect(key1 = signInViewModel, key2 = lifecycleOwner) {
+                lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                    signInViewModel.effect.collect { effect ->
+                        when (effect) {
+                            SignInEffect.NavigateToHome -> {
+                                navController.navigate(UiRoute.Home) {
+                                    popUpTo<UiRoute.SignIn> { inclusive = true }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
             SignInScreen(
                 uiState = signInUiState,
                 onEvent = signInViewModel::onEvent,

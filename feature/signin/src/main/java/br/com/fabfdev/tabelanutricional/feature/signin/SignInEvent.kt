@@ -6,3 +6,7 @@ sealed interface SignInEvent {
     data class KeepConnectedChanged(val value: Boolean): SignInEvent
     data object Submit: SignInEvent
 }
+
+sealed interface SignInEffect {
+    data object NavigateToHome: SignInEffect
+}
