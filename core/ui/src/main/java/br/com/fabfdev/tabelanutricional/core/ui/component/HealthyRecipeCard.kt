@@ -1,4 +1,4 @@
-package br.com.fabfdev.tabelanutricional.feature.home.component
+package br.com.fabfdev.tabelanutricional.core.ui.component
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable

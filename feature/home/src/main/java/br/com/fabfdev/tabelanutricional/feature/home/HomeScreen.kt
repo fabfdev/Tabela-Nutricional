@@ -30,7 +30,7 @@ import br.com.fabfdev.tabelanutricional.core.ui.R
 import br.com.fabfdev.tabelanutricional.core.ui.theme.LocalSizing
 import br.com.fabfdev.tabelanutricional.core.ui.theme.TabelaNutricionalTheme
 import br.com.fabfdev.tabelanutricional.core.ui.theme.Typography
-import br.com.fabfdev.tabelanutricional.feature.home.component.HealthyRecipeCard
+import br.com.fabfdev.tabelanutricional.core.ui.component.HealthyRecipeCard
 import br.com.fabfdev.tabelanutricional.feature.home.component.WelcomeHeader
 import br.com.fabfdev.tabelanutricional.feature.home.component.WellnessNewsCard
 
