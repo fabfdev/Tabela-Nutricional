@@ -4,10 +4,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -20,6 +23,10 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
@@ -41,8 +48,14 @@ import br.com.fabfdev.tabelanutricional.core.ui.component.HealthyRecipeCard
 import java.util.UUID
 
 @Composable
-fun SearchScreen(modifier: Modifier = Modifier) {
+fun SearchScreen(
+    modifier: Modifier = Modifier,
+    uiState: SearchUiState,
+    onEvent: (SearchEvent) -> Unit
+) {
     val sizing = LocalSizing.current
+
+    var term by rememberSaveable { mutableStateOf(uiState.searchTerm) }
 
     Box(
         modifier = modifier
@@ -52,7 +65,8 @@ fun SearchScreen(modifier: Modifier = Modifier) {
             modifier = Modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
-                .padding(sizing.md),
+                .padding(WindowInsets.systemBars.asPaddingValues())
+                .padding(horizontal = sizing.sm),
         ) {
             SearchHeader()
         }
@@ -67,8 +81,11 @@ fun SearchScreen(modifier: Modifier = Modifier) {
                 modifier = Modifier.fillMaxSize()
             ) {
                 SearchField(
-                    value = "",
-                    onValueChange = {},
+                    value = term,
+                    onValueChange = { value ->
+                        term = value
+                        onEvent(SearchEvent.SearchChanged(value))
+                    },
                     onSearch = {}
                 )
                 HealthyRecipeList(
@@ -297,6 +314,9 @@ private fun HealthyRecipeListPreview() {
 @Composable
 private fun SearchScreenPreview() {
     TabelaNutricionalTheme {
-        SearchScreen()
+        SearchScreen(
+            uiState = SearchUiState(),
+            onEvent = {}
+        )
     }
 }

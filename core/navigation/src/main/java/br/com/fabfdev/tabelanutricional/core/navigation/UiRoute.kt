@@ -10,4 +10,6 @@ sealed interface UiRoute {
     data object Home: UiRoute
     @Serializable
     data class HealthyRecipeDetails(val healthyRecipeId: String): UiRoute
+    @Serializable
+    data object Search: UiRoute
 }

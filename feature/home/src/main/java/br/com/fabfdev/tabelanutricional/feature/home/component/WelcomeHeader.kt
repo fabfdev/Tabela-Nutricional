@@ -40,6 +40,7 @@ fun WelcomeHeader(
     username: String,
     hasNewNotification: Boolean = true,
     onNotificationBellClick: () -> Unit,
+    onSearchClick: () -> Unit,
     onSignOut: () -> Unit,
 ) {
     val sizing = LocalSizing.current
@@ -72,7 +73,7 @@ fun WelcomeHeader(
                 style = Typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSecondary),
             )
         }
-        IconButton(
+        /*IconButton(
             onClick = {
                 hasNewNotification = false
                 onNotificationBellClick()
@@ -107,6 +108,15 @@ fun WelcomeHeader(
                 painter = painterResource(id = R.drawable.ic_bell),
                 contentDescription = stringResource(id = R.string.botao_notificacoes)
             )
+        }*/
+        IconButton(
+            onClick = onSearchClick
+        ) {
+            Icon(
+                painterResource(id = R.drawable.ic_search),
+                contentDescription = "",
+                tint = MaterialTheme.colorScheme.primary
+            )
         }
         IconButton(
             onClick = onSignOut
@@ -130,7 +140,9 @@ private fun WelcomeHeaderWithNotificationPreview() {
             modifier = Modifier.padding(sizing.md),
             username = "Felipe",
             onNotificationBellClick = {},
-            onSignOut = {})
+            onSearchClick = {},
+            onSignOut = {}
+        )
     }
 }
 
@@ -144,6 +156,7 @@ private fun WelcomeHeaderWithoutNotificationPreview() {
             hasNewNotification = false,
             username = "Fernanda",
             onNotificationBellClick = {},
+            onSearchClick = {},
             onSignOut = {}
         )
     }

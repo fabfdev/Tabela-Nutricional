@@ -19,6 +19,8 @@ import br.com.fabfdev.tabelanutricional.feature.details.details.HealthyRecipeDet
 import br.com.fabfdev.tabelanutricional.feature.home.HomeEffect
 import br.com.fabfdev.tabelanutricional.feature.home.HomeScreen
 import br.com.fabfdev.tabelanutricional.feature.home.HomeViewModel
+import br.com.fabfdev.tabelanutricional.feature.search.SearchScreen
+import br.com.fabfdev.tabelanutricional.feature.search.SearchViewModel
 import br.com.fabfdev.tabelanutricional.feature.signin.SignInEffect
 import br.com.fabfdev.tabelanutricional.feature.signin.SignInScreen
 import br.com.fabfdev.tabelanutricional.feature.signin.SignInViewModel
@@ -36,6 +38,9 @@ fun MainNavHost(modifier: Modifier = Modifier) {
 
     val healthyRecipeDetailsViewModel = koinViewModel<HealthyRecipeDetailsViewModel>()
     val healthyRecipeDetailsUiState by healthyRecipeDetailsViewModel.uiState.collectAsStateWithLifecycle()
+
+    val searchViewModel = koinViewModel<SearchViewModel>()
+    val searchUiState by searchViewModel.uiState.collectAsStateWithLifecycle()
 
     val isSignedIn by signInViewModel.isSignedIn.collectAsStateWithLifecycle()
     val signedIn = isSignedIn ?: return
@@ -93,6 +98,9 @@ fun MainNavHost(modifier: Modifier = Modifier) {
                 onEvent = homeViewModel::onEvent,
                 onNavigateToDetails = { id ->
                     navController.navigate(UiRoute.HealthyRecipeDetails(healthyRecipeId = id))
+                },
+                onNavigateToSearch = {
+                    navController.navigate(UiRoute.Search)
                 }
             )
         }
@@ -112,6 +120,13 @@ fun MainNavHost(modifier: Modifier = Modifier) {
                     onNavigateBack = { navController.popBackStack() },
                 )
             }
+        }
+
+        composable<UiRoute.Search> {
+            SearchScreen(
+                uiState = searchUiState,
+                onEvent = searchViewModel::onEvent,
+            )
         }
     }
 }

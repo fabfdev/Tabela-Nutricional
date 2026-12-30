@@ -40,6 +40,7 @@ fun HomeScreen(
     uiState: HomeUiState,
     onEvent: (HomeEvent) -> Unit,
     onNavigateToDetails: (String) -> Unit,
+    onNavigateToSearch: () -> Unit,
 ) {
     val sizing = LocalSizing.current
 
@@ -64,6 +65,9 @@ fun HomeScreen(
                     WelcomeHeader(
                         username = uiState.userName.orEmpty(),
                         onNotificationBellClick = {},
+                        onSearchClick = {
+                            onNavigateToSearch()
+                        },
                         onSignOut = {
                             onEvent(HomeEvent.SignOut)
                         },
@@ -144,6 +148,7 @@ private fun HomeScreenPreview() {
             uiState = HomeUiState(),
             onEvent = {},
             onNavigateToDetails = {},
+            onNavigateToSearch = {},
         )
     }
 }
