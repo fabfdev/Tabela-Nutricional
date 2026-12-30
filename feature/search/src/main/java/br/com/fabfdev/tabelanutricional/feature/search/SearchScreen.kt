@@ -34,6 +34,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.zIndex
 import br.com.fabfdev.tabelanutricional.core.model.HealthyRecipe
 import br.com.fabfdev.tabelanutricional.core.model.HealthyRecipeNutrient
 import br.com.fabfdev.tabelanutricional.core.model.NutrientType
@@ -57,42 +58,35 @@ fun SearchScreen(
 
     var term by rememberSaveable { mutableStateOf(uiState.searchTerm) }
 
-    Box(
+    Column(
         modifier = modifier
             .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .padding(WindowInsets.systemBars.asPaddingValues())
     ) {
-        Column(
+        SearchHeader(
             modifier = Modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.background)
-                .padding(WindowInsets.systemBars.asPaddingValues())
-                .padding(horizontal = sizing.sm),
-        ) {
-            SearchHeader()
-        }
+                .padding(horizontal = sizing.sm)
+                .padding(bottom = sizing.md)
+        )
         Box(
             modifier = Modifier
-                .align(Alignment.BottomStart)
+                .zIndex(-1f)
                 .background(MaterialTheme.colorScheme.surface)
-                .fillMaxWidth()
-                .fillMaxHeight(0.9f)
+                .fillMaxSize()
         ) {
-            Column(
-                modifier = Modifier.fillMaxSize()
-            ) {
-                SearchField(
-                    value = term,
-                    onValueChange = { value ->
-                        term = value
-                        onEvent(SearchEvent.SearchChanged(value))
-                    },
-                    onSearch = {}
-                )
-                HealthyRecipeList(
-                    healthyRecipes = emptyList(),
-                    onNavigateToDetails = {}
-                )
-            }
+            SearchField(
+                value = term,
+                onValueChange = { value ->
+                    term = value
+                    onEvent(SearchEvent.SearchChanged(value))
+                },
+                onSearch = {}
+            )
+            HealthyRecipeList(
+                healthyRecipes = emptyList(),
+                onNavigateToDetails = {}
+            )
             Text(
                 text = "Nenhuma busca encontrada",
                 modifier = Modifier.align(Alignment.Center)
