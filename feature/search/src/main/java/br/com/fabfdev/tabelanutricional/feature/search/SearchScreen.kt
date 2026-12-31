@@ -51,7 +51,8 @@ import java.util.UUID
 fun SearchScreen(
     modifier: Modifier = Modifier,
     uiState: SearchUiState,
-    onEvent: (SearchEvent) -> Unit
+    onEvent: (SearchEvent) -> Unit,
+    onNavigateBack: () -> Unit,
 ) {
     val sizing = LocalSizing.current
 
@@ -66,7 +67,8 @@ fun SearchScreen(
         SearchHeader(
             modifier = Modifier
                 .padding(horizontal = sizing.sm)
-                .padding(bottom = sizing.md)
+                .padding(bottom = sizing.md),
+            onBackPressed = onNavigateBack,
         )
         Box(
             modifier = Modifier
@@ -102,7 +104,11 @@ fun SearchScreen(
 }
 
 @Composable
-fun SearchHeader(modifier: Modifier = Modifier, sizing: Sizing = LocalSizing.current) {
+fun SearchHeader(
+    modifier: Modifier = Modifier,
+    sizing: Sizing = LocalSizing.current,
+    onBackPressed: () -> Unit
+) {
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -113,7 +119,7 @@ fun SearchHeader(modifier: Modifier = Modifier, sizing: Sizing = LocalSizing.cur
                 shape = CircleShape,
                 spotColor = MaterialTheme.colorScheme.primary
             ),
-            onClick = {},
+            onClick = onBackPressed,
         )
         Text(
             text = "Buscar receitas",
@@ -185,7 +191,7 @@ fun HealthyRecipeList(
 @Composable
 private fun SearchHeaderPreview() {
     TabelaNutricionalTheme {
-        SearchHeader()
+        SearchHeader(onBackPressed = {})
     }
 }
 
@@ -315,7 +321,8 @@ private fun SearchScreenPreview() {
     TabelaNutricionalTheme {
         SearchScreen(
             uiState = SearchUiState(),
-            onEvent = {}
+            onEvent = {},
+            onNavigateBack = {}
         )
     }
 }

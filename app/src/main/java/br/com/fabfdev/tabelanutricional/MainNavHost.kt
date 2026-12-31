@@ -126,6 +126,7 @@ fun MainNavHost(modifier: Modifier = Modifier) {
             SearchScreen(
                 uiState = searchUiState,
                 onEvent = searchViewModel::onEvent,
+                onNavigateBack = { navController.popBackStack() }
             )
         }
     }
