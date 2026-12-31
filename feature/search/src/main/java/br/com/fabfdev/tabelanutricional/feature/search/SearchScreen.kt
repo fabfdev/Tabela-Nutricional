@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -39,13 +38,13 @@ import br.com.fabfdev.tabelanutricional.core.model.HealthyRecipe
 import br.com.fabfdev.tabelanutricional.core.model.HealthyRecipeNutrient
 import br.com.fabfdev.tabelanutricional.core.model.NutrientType
 import br.com.fabfdev.tabelanutricional.core.model.NutrientUnit
+import br.com.fabfdev.tabelanutricional.core.ui.R
 import br.com.fabfdev.tabelanutricional.core.ui.button.BackButton
+import br.com.fabfdev.tabelanutricional.core.ui.component.HealthyRecipeCard
 import br.com.fabfdev.tabelanutricional.core.ui.theme.LocalSizing
 import br.com.fabfdev.tabelanutricional.core.ui.theme.Sizing
 import br.com.fabfdev.tabelanutricional.core.ui.theme.TabelaNutricionalTheme
 import br.com.fabfdev.tabelanutricional.core.ui.theme.Typography
-import br.com.fabfdev.tabelanutricional.core.ui.R
-import br.com.fabfdev.tabelanutricional.core.ui.component.HealthyRecipeCard
 import java.util.UUID
 
 @Composable
@@ -75,18 +74,25 @@ fun SearchScreen(
                 .background(MaterialTheme.colorScheme.surface)
                 .fillMaxSize()
         ) {
-            SearchField(
-                value = term,
-                onValueChange = { value ->
-                    term = value
-                    onEvent(SearchEvent.SearchChanged(value))
-                },
-                onSearch = {}
-            )
-            HealthyRecipeList(
-                healthyRecipes = emptyList(),
-                onNavigateToDetails = {}
-            )
+            Column(
+                modifier = Modifier
+                    .padding(sizing.md),
+                verticalArrangement = Arrangement.spacedBy(sizing.md)
+            ) {
+                SearchField(
+                    value = term,
+                    onValueChange = { value ->
+                        term = value
+                        onEvent(SearchEvent.SearchChanged(value))
+                    },
+                    onSearch = {}
+                )
+                HealthyRecipeList(
+                    modifier = Modifier,
+                    healthyRecipes = uiState.healthyRecipeList,
+                    onNavigateToDetails = {}
+                )
+            }
             Text(
                 text = "Nenhuma busca encontrada",
                 modifier = Modifier.align(Alignment.Center)
@@ -121,14 +127,13 @@ fun SearchHeader(modifier: Modifier = Modifier, sizing: Sizing = LocalSizing.cur
 fun SearchField(
     modifier: Modifier = Modifier,
     value: String,
+    sizing: Sizing = LocalSizing.current,
     onValueChange: (String) -> Unit,
     onSearch: () -> Unit
 ) {
-    val sizing = LocalSizing.current
     OutlinedTextField(
         modifier = modifier
-            .fillMaxWidth()
-            .padding(sizing.sm),
+            .fillMaxWidth(),
         value = value,
         onValueChange = onValueChange,
         leadingIcon = {
