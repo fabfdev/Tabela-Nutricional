@@ -1,11 +1,13 @@
 package br.com.fabfdev.tabelanutricional.core.data.datasource.mock
 
 import br.com.fabfdev.tabelanutricional.core.data.datasource.HealthyRecipeLocalDataSource
+import br.com.fabfdev.tabelanutricional.core.domain.repository.FavoriteRecipesRepository
 import br.com.fabfdev.tabelanutricional.core.model.HealthyRecipe
 import java.util.UUID
 
-class MockHealthyRecipeLocalDataSourceImpl : HealthyRecipeLocalDataSource {
-    private val healthyFavoriteIdList = mutableListOf<String>()
+class MockHealthyRecipeLocalDataSourceImpl(
+    private val favoriteRecipesRepository: FavoriteRecipesRepository,
+) : HealthyRecipeLocalDataSource {
 
     override suspend fun getAllHealthyRecipes(): List<HealthyRecipe> = mockHealthyRecipes
 
@@ -14,14 +16,13 @@ class MockHealthyRecipeLocalDataSourceImpl : HealthyRecipeLocalDataSource {
     }
 
     override suspend fun checkIsFavorite(id: String): Boolean {
-        return healthyFavoriteIdList.contains(id)
+        return favoriteRecipesRepository.isFavorite(UUID.fromString(id))
     }
 
     override suspend fun updateIfFavorite(id: String, isFavorite: Boolean) {
-        if (isFavorite) {
-            healthyFavoriteIdList.add(id)
-        } else {
-            healthyFavoriteIdList.remove(id)
-        }
+        favoriteRecipesRepository.setFavorite(
+            id = UUID.fromString(id),
+            isFavorite = isFavorite,
+        )
     }
 }

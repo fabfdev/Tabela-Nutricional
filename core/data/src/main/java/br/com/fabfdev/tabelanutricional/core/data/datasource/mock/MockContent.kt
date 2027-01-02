@@ -37,6 +37,7 @@ val mockWellnessNews = listOf(
 )
 
 private val referenceRecipe = HealthyRecipe(
+    id = UUID.fromString("682ab3c2-2c69-4a34-be42-cbf2d356720c"),
     name = "Salada variada",
     imageKey = "img_assorted_salad",
     calories = HealthyRecipeNutrient(
@@ -135,7 +136,7 @@ private val referenceRecipe = HealthyRecipe(
 val mockHealthyRecipes = listOf(
     referenceRecipe,
     referenceRecipe.copy(
-        id = UUID.randomUUID(),
+        id = UUID.fromString("9350f2f7-ebc6-442f-bfcb-ce7c8dc426c7"),
         name = "Omelete de queijo e espinafre",
         imageKey = "img_cheese_and_spinach_omelette",
         calories = referenceRecipe.calories.copy(value = 280.10f),
@@ -143,7 +144,7 @@ val mockHealthyRecipes = listOf(
         carbohydrates = referenceRecipe.carbohydrates.copy(value = 10.30f),
     ),
     referenceRecipe.copy(
-        id = UUID.randomUUID(),
+        id = UUID.fromString("a7934677-2e7e-454f-ae8b-6e58194e8f19"),
         name = "Panqueca de aveia e banana",
         imageKey = "img_oatmeal_and_banana_pancakes",
         calories = referenceRecipe.calories.copy(value = 250.60f),
@@ -151,7 +152,7 @@ val mockHealthyRecipes = listOf(
         carbohydrates = referenceRecipe.carbohydrates.copy(value = 4.20f),
     ),
     referenceRecipe.copy(
-        id = UUID.randomUUID(),
+        id = UUID.fromString("a6883f80-a3f8-40ac-b195-86959abed64a"),
         name = "Tofu grelhado",
         imageKey = "img_grilled_tofu",
         calories = referenceRecipe.calories.copy(value = 221.15f),
@@ -159,7 +160,7 @@ val mockHealthyRecipes = listOf(
         carbohydrates = referenceRecipe.carbohydrates.copy(value = 18.40f),
     ),
     referenceRecipe.copy(
-        id = UUID.randomUUID(),
+        id = UUID.fromString("d2037156-3acd-4c74-89e3-420a166c78cc"),
         name = "Iogurte natural com granola",
         imageKey = "img_natural_yogurt_with_granola",
         calories = referenceRecipe.calories.copy(value = 190.30f),
